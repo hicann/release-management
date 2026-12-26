@@ -724,11 +724,13 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
 <!-- npu="950,A3,910b" id75 -->
 ### 调试与分析工具
 <!-- npu="950,A3,910b" id36 -->
-- Profiling支持采集task的page fault次数（[!3279](https://gitcode.com/cann/runtime/pull/3279)）。
+- Profiling自动分析Skill优化：统一多流分析报告模板，补充单Rank通信耗时展示，并增强性能指标输入校验，提升Profiling自动分析结果的完整性、准确性和Agent使用体验（[!868](https://gitcode.com/cann/oam-tools/pull/868)、[!1179](https://gitcode.com/cann/oam-tools/pull/1179)、[!1248](https://gitcode.com/cann/oam-tools/pull/1248)）。
+- Profiling数据采集性能优化：支持Host侧批量上报addinfo，优化Report无锁队列和批次快路径，降低满缓冲场景下的业务线程阻塞；Device Profiling库移除AICPU附加信息背景线程，减少中间缓存和线程调度开销；同时优化ProfReportAdditionalInfo定长数据的清零与拷贝路径，降低Profiling上报开销（[!5573](https://gitcode.com/cann/runtime/pull/5573)、[!5962](https://gitcode.com/cann/runtime/pull/5962)、[!6107](https://gitcode.com/cann/runtime/pull/6107)、[!6330](https://gitcode.com/cann/runtime/pull/6330)、[!7810](https://gitcode.com/cann/runtime/pull/7810)、[!7912](https://gitcode.com/cann/runtime/pull/7912)）。
 <!-- end id36 -->
 ### 维测能力
 <!-- npu="950,A3,910b" id37 -->
-- aicore err支持自动解析错误行号（[!4080](https://gitcode.com/cann/runtime/pull/4080)）。
+- msaicerr能力和Agent数据亲和能力增强：增强shape sample、format port和tilingKey等关键信息解析能力，补充错误定位日志和report路径诊断信息，并完善动态workspace处理，提升msaicerr对复杂AICore Error场景的分析能力以及诊断数据的结构化程度和Agent可读性（[!728](https://gitcode.com/cann/oam-tools/pull/728)、[!967](https://gitcode.com/cann/oam-tools/pull/967)、[!1169](https://gitcode.com/cann/oam-tools/pull/1169)、[!1185](https://gitcode.com/cann/oam-tools/pull/1185)、[!1254](https://gitcode.com/cann/oam-tools/pull/1254)）。
+- adump功能增强：支持PCIe Through内存算子Dump、超大Tensor打印和落盘，完善多卡场景设备识别、Host/Device地址处理及异常Dump链路，修复RTS DataDump卡死、拷贝线程和缓冲区分配问题，提升adump在大数据量、多卡及异常场景下的可用性和稳定性（[!6010](https://gitcode.com/cann/runtime/pull/6010)、[!6098](https://gitcode.com/cann/runtime/pull/6098)、[!6879](https://gitcode.com/cann/runtime/pull/6879)、[!7470](https://gitcode.com/cann/runtime/pull/7470)、[!7681](https://gitcode.com/cann/runtime/pull/7681)、[!7702](https://gitcode.com/cann/runtime/pull/7702)）。
 <!-- end id37 -->
 <!-- end id75 -->
 <!-- npu="950,A3,910b,910,310p,310b" id38 -->
