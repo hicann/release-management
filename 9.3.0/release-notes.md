@@ -678,7 +678,10 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
 <!-- npu="950,A3,910b" id27 -->
 ### 运行时
 
-- 支持Kernel Launch和模型执行的阻塞调试模式（[!4247](https://gitcode.com/cann/runtime/pull/4247)）。
+<!-- npu="950" id90 -->
+- <term>Ascend 950PR&950DT系列产品</term>在机密计算模式下支持Host与Device之间的双向数据加密传输。该特性支持UB互联，CTR模式下可通过预生成密钥流降低加解密开销（[#1039](https://gitcode.com/cann/runtime/issues/1039)）。
+<!-- end id90 -->
+- <term>Atlas A2系列产品</term>、<term>Atlas A3系列产品</term>和<term>Ascend 950PR系列产品</term>支持跨进程快照管理。在同一台Linux主机上，外部工具可通过PID锁定和解锁目标进程，备份和恢复其Device资源，并查询快照状态和快照线程ID（[!6205](https://gitcode.com/cann/runtime/pull/6205)）。
 <!-- end id27 -->
 <!-- npu="950,A3,910b" id73 -->
 ### 通信库
@@ -757,13 +760,19 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
 
 ### 运行时
 
-**以下目录、文件和接口等在CANN 9.3.0中被标记为废弃，计划在2027.9.30之后的版本删除。**
+**以下目录、文件和接口等在CANN 9.3.0中被标记为废弃，计划在2027.12.30之后的版本删除。**
 
-| 废弃的目录、文件和接口   | 替换的目录、文件和接口 |
+| 废弃的目录、文件和接口 | 替换的目录、文件和接口 |
+| ---------------------- | ---------------------- |
+| `ACL_EVENT_EXTERNAL`宏 | 调用aclrtCreateEventExWithFlag接口创建Event时，将flag设为`ACL_EVENT_SYNC`。在图捕获时，使用aclrtRecordEventWithFlag（`ACL_EVENT_RECORD_EXTERNAL`）记录Event，或使用aclrtStreamWaitEventWithFlag（`ACL_EVENT_WAIT_EXTERNAL`）等待Event。 |
+
+**以下目录、文件和接口等在CANN 9.2.0中被标记为废弃，计划在2027.9.30之后的版本删除。**
+
+| 废弃的目录、文件和接口          | 替换的目录、文件和接口                                                    |
 | ------------------------------- | ------------------------------------------------------------------------- |
-| aclrtGetVersion                 | aclsysGetVersionNum aclsysGetVersionStr                                   |
+| aclrtGetVersion                 | aclsysGetVersionNum或aclsysGetVersionStr                                  |
 | aclrtMemcpyAsyncWithCondition   | aclrtMemcpyAsync                                                          |
-| aclrtSetExceptionInfoCallback   | aclrtExceptionInfoCallbackRegister  aclrtExceptionInfoCallbackUnregister  |
+| aclrtSetExceptionInfoCallback   | aclrtExceptionInfoCallbackRegister和aclrtExceptionInfoCallbackUnregister  |
 
 **以下目录、文件和接口等在CANN 9.1.0中被标记为废弃，计划在2027.6.30之后的版本删除。**
 
