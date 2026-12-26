@@ -417,6 +417,21 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
 <!-- npu="950" id6 -->
 - Ascend 950PR&950DT系列产品适配与场景支持：
 
+  - 新增算子：
+
+    - 新增 `rrelu_with_noise` 算子，支持带噪声的 RReLU 激活计算（[!8028](https://gitcode.com/cann/ops-math/pull/8028)）。
+    - 新增 `reduce_std` 算子，支持标准差归约计算（[!7303](https://gitcode.com/cann/ops-math/pull/7303)）。
+
+  - 算子功能增强：
+
+    - `HistogramV2` 新增 BF16 数据类型支持，提升直方图统计场景的数据覆盖与计算精度（[!7174](https://gitcode.com/cann/ops-math/pull/7174)）。
+    - `WeightQuantPreprocess` 的 MM MX A8W4 数据流新增 ScaleB NZ 支持，提升量化权重量化预处理场景的易用性（[!7234](https://gitcode.com/cann/ops-math/pull/7234)）。
+
+  - 性能优化：
+
+    - 优化 `Sinh` 算子执行性能（[!7368](https://gitcode.com/cann/ops-math/pull/7368)）。
+    - 提升 `Cholesky` 算子大批量矩阵分解场景的性能（[!7361](https://gitcode.com/cann/ops-math/pull/7361)）。
+
 <!-- end id6 -->
 <!-- npu="A3,910b" id7 -->
 - Atlas A2系列产品和Atlas A3系列产品适配与场景支持：
@@ -424,6 +439,7 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
   - 新增算子：
     - 新增SelectTopk算子，提供指定轴上的最大/最小K元素选择、区间选择和可配置输出（[!7557](https://gitcode.com/cann/ops-math/pull/7557)）。
     - SortWithIndex算子新增A2A3支持，优化TopK长序列输出有序场景内存和性能（[!7183](https://gitcode.com/cann/ops-math/pull/7183)）。
+    - 新增 `Hypot` 算子，支持稳定的二维欧几里得范数计算（[!6683](https://gitcode.com/cann/ops-math/pull/6683)）。
   - 算子功能增强：
     - RadixTopk算子支持输出int64类型，提升多模态场景竞争力（[!6335](https://gitcode.com/cann/ops-math/pull/6335)）。
     - reduce_sum、reduce_mean算子支持多轴batch一致性，保证RL场景一致性（[!120](https://gitcode.com/cann/ops-batchinvariant/pull/120)）（[!121](https://gitcode.com/cann/ops-batchinvariant/pull/121)）。
@@ -431,15 +447,22 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
   - 性能优化：
     - RadixTopk实现DeepSelect算法优化Topk性能（[!7277](https://gitcode.com/cann/ops-math/pull/7277)）。
 <!-- end id7 -->
+- 工程优化：
+  - 支持按芯片架构统一算子注册与编译配置，简化多平台算子构建流程，提升多架构适配效率（[!7080](https://gitcode.com/cann/ops-math/pull/7080)、[!7608](https://gitcode.com/cann/ops-math/pull/7608)、[!7502](https://gitcode.com/cann/ops-math/pull/7502)）。
 <!-- end id68 -->
 <!-- npu="950" id8 -->
 #### ops-cv库
 
 - Ascend 950PR&950DT系列产品适配与场景支持：
 
+  - 算子适配：
+
+    - `RoiAlignRotated`、`RotatedFeatureAlign`、`RotatedFeatureAlignGrad` 新增适配支持（[!1505](https://gitcode.com/cann/ops-cv/pull/1505)、[!1483](https://gitcode.com/cann/ops-cv/pull/1483)、[!1361](https://gitcode.com/cann/ops-cv/pull/1361)）。
+
   - 新增算子：
 
     - CIOU，新增ascend C实现，并开放bBoxes数目为1024倍数的限制（[!2494](https://gitcode.com/cann/ops-cv/pull/2494)）。
+    - 新增 ROIAlign 算子，完善目标检测 ROI 对齐场景支持（[!1310](https://gitcode.com/cann/ops-cv/pull/1310)）。
 
   - 算子功能增强：
 
@@ -448,21 +471,40 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
   - 性能优化：
 
     - CombinedNonMaxSuppression优化归约、数据搬运和Workspace使用，提升目标检测后处理性能（[!1712](https://gitcode.com/cann/ops-cv/pull/1712)）。
+    - 优化 `ThreeInterpolateBackward` 执行性能，提升精度稳定性（[!3682](https://gitcode.com/cann/ops-cv/pull/3682)）。
+    - 提升 `Yolo` 算子在多种模式、数据类型和 shape 场景下的执行性能（[!3594](https://gitcode.com/cann/ops-cv/pull/3594)）。
+    - 优化 `Rasterizer` 算子的执行性能（[!3773](https://gitcode.com/cann/ops-cv/pull/3773)）。
+    - 优化 `Dilation2DBackpropFilter` 计算精度与小 shape 场景性能（[!3728](https://gitcode.com/cann/ops-cv/pull/3728)）。
 
   - 新增特性：
 
     - ONNX插件消除对protobuf的依赖（[!1414](https://gitcode.com/cann/ops-cv/pull/1414)、[!2026](https://gitcode.com/cann/ops-cv/pull/2026)、[!2027](https://gitcode.com/cann/ops-cv/pull/2027)、[!2028](https://gitcode.com/cann/ops-cv/pull/2028)）。
+- 工程优化：
+  - 支持按芯片架构统一算子注册与编译配置，简化多平台算子构建流程，提升多架构适配效率（[!2500](https://gitcode.com/cann/ops-cv/pull/2500)、[!2387](https://gitcode.com/cann/ops-cv/pull/2387)）。
 <!-- end id8 -->
 
 #### opbase库
 <!-- npu="950,A3,910b,910,310p,310b" id22 -->
 - 新增特性：
   - ACLNN框架支持强一致性与Batch一致性配置，并支持确定性计算与一致性开关在算子级动态生效（[!631](https://gitcode.com/cann/opbase/pull/631)、[!643](https://gitcode.com/cann/opbase/pull/643)）。
+  - ACLNN 自动框架支持 simplifiedKey 算子 kernel 查找，提升算子 kernel 匹配效率（[!1117](https://gitcode.com/cann/opbase/pull/1117)）。
+  - 支持 hifloat4 与 hifloat4_scale 数据类型，扩展低精度计算场景数据类型能力（[!1002](https://gitcode.com/cann/opbase/pull/1002)）。
+  - ACLNN 支持 AICPU workspace tiling，提升 AICPU 算子 workspace 适配能力（[!1010](https://gitcode.com/cann/opbase/pull/1010)）。
+  - DirectInvoke 支持执行缓存回放，降低重复执行场景的调度与准备开销（[!973](https://gitcode.com/cann/opbase/pull/973)）。
+  - ACLNN 手写框架支持按算子级上报 profiling，提升算子级性能分析定位能力（[!934](https://gitcode.com/cann/opbase/pull/934)）。
+  - 完善 Reduce 类算子调度扩展能力，支持按场景预留栈区资源（[!1201](https://gitcode.com/cann/opbase/pull/1201)）。
+  - 支持 AICPU 算子常量折叠，扩展常量折叠场景覆盖（[!751](https://gitcode.com/cann/opbase/pull/751)）。
+  - OOM storage shape 支持非连续输入场景（[!842](https://gitcode.com/cann/opbase/pull/842)）。
+  - 新增空 perm 场景的 Transpose 图融合优化，提升模型执行效率（[!1079](https://gitcode.com/cann/opbase/pull/1079)）。
 <!-- end id22 -->
 <!-- npu="950" id24 -->
 - 性能优化：
   - ReduceProd模板在AR模式归约为单个元素的场景采用树形归约，优化累乘性能（[!690](https://gitcode.com/cann/opbase/pull/690)）。
+  - 优化 Reduce 类算子执行性能，提升批量归约场景效率（[!1113](https://gitcode.com/cann/opbase/pull/1113)）。
+  - 优化 AICPU task 缓存管理，提升高频任务场景下的缓存命中与执行效率（[!1039](https://gitcode.com/cann/opbase/pull/1039)）。
 <!-- end id24 -->
+- 工程优化：
+  - 完善芯片架构与 SoC 型号映射配置及双语文档，提升多架构配置覆盖与文档一致性（[!1115](https://gitcode.com/cann/opbase/pull/1115)）。
 <!-- npu="950,A3,910b" id69 -->
 #### ops-nn库
 <!-- npu="A3,910b" id9 -->
