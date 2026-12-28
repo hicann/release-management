@@ -886,6 +886,16 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | 将Profiling头文件aprof_pub.h、prof_api.h、prof_common.h从${install_path}/ascend-toolkit/latest/include/experiment/msprof/toolchain路径下废弃 | Profiling头文件aprof_pub.h、prof_api.h、prof_common.h存放路径变更为${install_path}/cann/pkg_inc/profiling |
 
+### AMCT模型压缩工具
+
+**以下目录、文件和接口等在CANN 9.3.0及之后的版本删除**
+
+| 废弃的目录、文件和接口                                       | 替换的目录、文件和接口                                       |
+| ------------------------------------------------------------ | ------------------------------------------------------------ |
+| AMCT(Caffe) | NA |
+| AMCT(Tensorflow) | NA |
+| AMCT(Tensorflow,Ascend) | NA |
+
 ### 维测能力
 
 **以下目录、文件和接口等在CANN 8.5.0中被标记为废弃，将在2026.12.30之后的版本删除**
