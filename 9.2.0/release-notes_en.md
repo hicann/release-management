@@ -347,7 +347,7 @@ For the specific operations of independent subpackage upgrade, see [Independent 
 - **On <term>Ascend 950PR&950DT products</term>, CATLASS now supports Python-style kernel functions and provides an extensive sample library. Click [here](https://gitcode.com/cann/catlass/blob/master/README_en.md) for details.**
 <!-- end id4 -->
 <!-- npu="950" id66 -->
-- **Operators now support batch consistency computation. Click [here](https://gitcode.com/cann/ops-nn/blob/9.2.0/docs/en/context/batch_consistency.md) for details.**
+- **Operators now support batch consistency computation. Click [here](https://www.hiascend.com/en-sg/document/detail/en/CANNCommunityEdition/920/API/aolapi/context/common/batch_consistency.md) for details.**
 - **Automatic fusion is now available for inductor routes. Operators such as view, Norm, elementwise, and Concat can be automatically identified and fused, improving model execution performance. Click [here](https://gitcode.com/cann/graph-autofusion/blob/master/docs/en/autofuse/introduction/enable_autofuse_inductor.md) for details.**
 <!-- end id66 -->
 
