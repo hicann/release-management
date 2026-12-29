@@ -1,7 +1,9 @@
-# CANN 9.3.0版本说明书（开发中）
-<!-- npu="950,A3,910b,910,310p,310b" id21 -->
+# CANN 9.3.0版本说明书
+<!-- npu="950,A3,910b,910,310p,310b" id1 -->
 ## 版本下载地址
+
 <a href="https://www.hiascend.com/cann/download?versionId=810&ids=d806%2Ch0501%2Ch0601%2Ch0702&currentTab=0">快速安装地址</a>
+
 ## 版本配套说明
 
 CANN软件版本配套表
@@ -370,70 +372,74 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
 | [cann-ops-ras 9.3.0](https://ascend.devcloud.huaweicloud.com/cann/run/software/9.3.0/) | [v9.3.0](https://gitcode.com/cann/ops-ras/tags/v9.3.0)          | CANN 9.3.0<br>CANN 9.2.x<br>CANN 9.1.x<br>CANN 9.0.x |
 
 子包独立升级的具体操作请参考[子包独立升级](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/softwareinst/instg/instg_0030.html)。要求ops子包版本>=ops组合包版本。
-<!-- end id21 -->
+<!-- end id1 -->
+<!-- npu="950,A3,910b" id2 -->
 ## 关键特性
 
-<!-- npu="A3,910b" id84 -->
-- **长上下文稀疏注意力优化：** <term>Atlas A2系列产品</term>和<term>Atlas A3系列产品</term>支持两级稀疏索引，先筛选相关 KV 块，再在候选块内选取 Token，缩小索引搜索范围，降低长上下文场景的索引计算开销。查看[两级稀疏索引](https://gitcode.com/cann/ops-transformer/blob/9.3.0/attention/quant_sparse_lightning_indexer/docs/aclnnQuantSparseLightningIndexer.md)。
-<!-- end id84 -->
+<!-- npu="A3,910b" id3 -->
+- **长上下文稀疏注意力优化：** <term>Atlas A2系列产品</term>和<term>Atlas A3系列产品</term>支持两级稀疏索引，先筛选相关KV块，再在候选块内选取Token，缩小索引搜索范围，降低长上下文场景的索引计算开销。查看[两级稀疏索引](https://gitcode.com/cann/ops-transformer/blob/9.3.0/attention/quant_sparse_lightning_indexer/docs/aclnnQuantSparseLightningIndexer.md)。
+<!-- end id3 -->
 
-<!-- npu="950,A3,910b" id89 -->
+<!-- npu="950,A3,910b" id4 -->
 - **大词表训练内存优化：** <term>Atlas A2系列产品</term>、<term>Atlas A3系列产品</term>和<term>Ascend 950PR&950DT系列产品</term>支持分块计算交叉熵和隐状态梯度，无需生成完整的词表得分张量，降低大词表模型训练时的峰值内存占用。查看[分块损失计算](https://gitcode.com/cann/ops-nn/blob/9.3.0/loss/chunk_loss/docs/aclnnChunkLoss.md)。
-<!-- end id89 -->
+<!-- end id4 -->
 
-<!-- npu="950" id85 -->
-- **低精度训练与推理能力扩展：** <term>Ascend 950PR&950DT系列产品</term>扩展了 LLM 和多模态模型的低精度计算能力。前向计算可将矩阵乘或 MoE 门控激活与再量化融合，减少中间结果写回内存。视频生成等采用块稀疏注意力的场景支持 MXFP8 计算；采用 MLA 的 LLM 可使用 FP8 或 HiFloat8 格式的 KV Cache，降低推理缓存占用。模型部署时，权重预处理支持更多 INT8、FP8 和 FP4 格式。查看[量化矩阵乘融合](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/quant_matmul_activation_quant/docs/aclnnQuantMatmulActivationQuantV2.md)、[MoE 门控量化](https://gitcode.com/cann/ops-nn/blob/9.3.0/quant/situ_glu_group_quant/docs/aclnnSituGluGroupQuant.md)、[块稀疏注意力](https://gitcode.com/cann/ops-transformer/blob/9.3.0/attention/block_sparse_attention/docs/torchapi_block_sparse_attention.md)、[量化 MLA](https://gitcode.com/cann/ops-transformer/blob/9.3.0/attention/quant_flash_mla/docs/torchapi_quant_flash_mla.md)和[权重预处理](https://gitcode.com/cann/ops-math/blob/9.3.0/conversion/weight_quant_preprocess/docs/aclnnWeightQuantPreprocess.md)。
-<!-- end id85 -->
+<!-- npu="950" id5 -->
+- **低精度训练与推理能力扩展：** <term>Ascend 950PR&950DT系列产品</term>扩展了LLM和多模态模型的低精度计算能力。前向计算可将矩阵乘或MoE门控激活与再量化融合，减少中间结果写回内存。视频生成等采用块稀疏注意力的场景支持MXFP8计算；采用MLA的LLM可使用FP8或HiFloat8格式的KV Cache，降低推理缓存占用。模型部署时，权重预处理支持更多INT8、FP8和FP4格式。查看[量化矩阵乘融合](https://gitcode.com/cann/ops-nn/blob/9.3.0/matmul/quant_matmul_activation_quant/docs/aclnnQuantMatmulActivationQuantV2.md)、[MoE门控量化](https://gitcode.com/cann/ops-nn/blob/9.3.0/quant/situ_glu_group_quant/docs/aclnnSituGluGroupQuant.md)、[块稀疏注意力](https://gitcode.com/cann/ops-transformer/blob/9.3.0/attention/block_sparse_attention/docs/torchapi_block_sparse_attention.md)、[量化MLA](https://gitcode.com/cann/ops-transformer/blob/9.3.0/attention/quant_flash_mla/docs/torchapi_quant_flash_mla.md)和[权重预处理](https://gitcode.com/cann/ops-math/blob/9.3.0/conversion/weight_quant_preprocess/docs/aclnnWeightQuantPreprocess.md)。
+<!-- end id5 -->
 
-<!-- npu="950,A3,910b" id86 -->
-- **新型 LLM 架构算子支持：** 简化多路残差和条件记忆模块的接入。<term>Atlas A2系列产品</term>、<term>Atlas A3系列产品</term>和<term>Ascend 950PR&950DT系列产品</term>支持在 mHC 正向和反向计算中复用上一层的预混合系数。<term>Ascend 950PR&950DT系列产品</term>还支持对 Engram 查表得到的记忆特征执行门控运算，再写入残差流。查看[mHC 多路残差](https://gitcode.com/cann/ops-transformer/blob/9.3.0/mhc/mhc_pre_sinkhorn/docs/aclnnMhcPreSinkhornV2.md)和[Engram 条件记忆](https://gitcode.com/cann/ops-transformer/blob/9.3.0/engram/engram_gate/docs/aclnnEngramGate.md)。
-<!-- end id86 -->
+<!-- npu="950,A3,910b" id6 -->
+- **新型LLM架构算子支持：** 简化多路残差和条件记忆模块的接入。<term>Atlas A2系列产品</term>、<term>Atlas A3系列产品</term>和<term>Ascend 950PR&950DT系列产品</term>支持在mHC正向和反向计算中复用上一层的预混合系数。<term>Ascend 950PR&950DT系列产品</term>还支持对Engram查表得到的记忆特征执行门控运算，再写入残差流。查看[mHC多路残差](https://gitcode.com/cann/ops-transformer/blob/9.3.0/mhc/mhc_pre_sinkhorn/docs/aclnnMhcPreSinkhornV2.md)和[Engram条件记忆](https://gitcode.com/cann/ops-transformer/blob/9.3.0/engram/engram_gate/docs/aclnnEngramGate.md)。
+<!-- end id6 -->
 
-<!-- npu="950" id88 -->
-- **大规模集群通信优化：** <term>Ascend 950PR&950DT系列产品</term>支持多 root 建链，分摊大通信域的初始化压力；新增对称内存接口，支持在 Host 侧获取 Device 侧 LD/ST 对称内存指针；多个通信域可共享 `cclBuffer`，降低 HBM 占用。设备资源允许且 HCOMM 版本配套时，`AlltoAllV` 可自动扩充 CCU 调度资源，减少回退到 AI CPU 的情况。查看[多 root 建链](https://gitcode.com/cann/hcomm/blob/9.3.0/docs/zh/api_ref/comm_mgr_c/HcclCommInitRootInfoScalable.md)、[对称内存新接口](https://gitcode.com/cann/hcomm/blob/7d690467511e95809013a70156aee15ef6128143/docs/zh/api_ref/comm_mgr_c/HcclSymWinGetPeerDevicePointer.md)、[跨通信域共享 cclBuffer](https://gitcode.com/cann/hcomm/blob/c7b765664bd3fb081bfc33c2da6d2f282a1a74a7/docs/zh/api_ref/comm_mgr_c/data_type_definition/HcclCommConfig.md)和[CCU 自动扩容](https://gitcode.com/cann/hccl/blob/9.3.0/docs/zh/user_guide/hccl_env/HCCL_OP_EXPANSION_MODE.md)。
-<!-- end id88 -->
+<!-- npu="950" id7 -->
+- **大规模集群通信优化：** <term>Ascend 950PR&950DT系列产品</term>支持多root建链，分摊大通信域的初始化压力；新增对称内存接口，支持在Host侧获取Device侧LD/ST对称内存指针；多个通信域可共享 `cclBuffer`，降低HBM占用。设备资源允许且HCOMM版本配套时，`AlltoAllV` 可自动扩充CCU调度资源，减少回退到AI CPU的情况。查看[多root建链](https://gitcode.com/cann/hcomm/blob/9.3.0/docs/zh/api_ref/comm_mgr_c/HcclCommInitRootInfoScalable.md)、[对称内存新接口](https://gitcode.com/cann/hcomm/blob/7d690467511e95809013a70156aee15ef6128143/docs/zh/api_ref/comm_mgr_c/HcclSymWinGetPeerDevicePointer.md)、[跨通信域共享cclBuffer](https://gitcode.com/cann/hcomm/blob/c7b765664bd3fb081bfc33c2da6d2f282a1a74a7/docs/zh/api_ref/comm_mgr_c/data_type_definition/HcclCommConfig.md)和[CCU自动扩容](https://gitcode.com/cann/hccl/blob/9.3.0/docs/zh/user_guide/hccl_env/HCCL_OP_EXPANSION_MODE.md)。
+<!-- end id7 -->
+<!-- end id2 -->
 
 ## 新增特性
-
+<!-- npu="950,A3,910b" id8 -->
 ### 公共模块
-- CANN适配不同昇腾硬件产品，新增OS兼容性支持：
-<!-- npu="950,A3" id5 -->
-  - Atlas 350 加速卡适配Ubuntu 22.04（5.15.0-100-generic 内核）、openEuler 24.03 LTS SP3。
+
+CANN适配不同昇腾硬件产品，新增OS兼容性支持：
+<!-- npu="950,A3" id9 -->
+  - Atlas 350加速卡适配Ubuntu 22.04（5.15.0-100-generic内核）、openEuler 24.03 LTS SP3。
   - Atlas 850E超节点适配BCLinux 25。
   - Atlas 950 SuperPoD超节点、Atlas 850超节点、Atlas 850E超节点适配CTYunOS 25.07。
-  - Atlas 950 UBX适配Velinux2.0（5.15.152.ve.7u4 内核）。
+  - Atlas 950 UBX适配Velinux2.0（5.15.152.ve.7u4内核）。
   - Atlas 950 SuperPoD超节点适配Ubuntu 24.04（kernel-6.6.0-145.3.34.165.oe2403sp3.aarch64内核）。
-  - Atlas 950 SuperPoD超节点、Atlas 850超节点、Atlas 850E超节点适配openEuler 24.03 LTS SP3（kernel-6.6.0-145.3.34.165 内核）。
+  - Atlas 950 SuperPoD超节点、Atlas 850超节点、Atlas 850E超节点适配openEuler 24.03 LTS SP3（kernel-6.6.0-145.3.34.165内核）。
   - Atlas 950 SuperPoD超节点适配Kylin V11。
   - Atlas 900 A3 SuperPoD超节点、Atlas 800I A3、Atlas 800T A3适配openEuler 24.03 LTS SP3。
-<!-- end id5 -->
-<!-- npu="910b" id67 -->
+<!-- end id9 -->
+<!-- npu="910b" id10 -->
   - Atlas 800I A2适配openEuler 24.03 LTS SP3。
-<!-- end id67 -->
+<!-- end id10 -->
+<!-- end id8 -->
 
 ### 算子库
-<!-- npu="950,A3,910b" id68 -->
+<!-- npu="950,A3,910b" id11 -->
 #### ops-math库
-<!-- npu="950" id6 -->
+<!-- npu="950" id12 -->
 - Ascend 950PR&950DT系列产品适配与场景支持：
 
   - 新增算子：
 
-    - 新增 `rrelu_with_noise` 算子，支持带噪声的 RReLU 激活计算（[!8028](https://gitcode.com/cann/ops-math/pull/8028)）。
+    - 新增 `rrelu_with_noise` 算子，支持带噪声的RReLU激活计算（[!8028](https://gitcode.com/cann/ops-math/pull/8028)）。
     - 新增 `reduce_std` 算子，支持标准差归约计算（[!7303](https://gitcode.com/cann/ops-math/pull/7303)）。
 
   - 算子功能增强：
 
-    - `HistogramV2` 新增 BF16 数据类型支持，提升直方图统计场景的数据覆盖与计算精度（[!7174](https://gitcode.com/cann/ops-math/pull/7174)）。
-    - `WeightQuantPreprocess` 的 MM MX A8W4 数据流新增 ScaleB NZ 支持，提升量化权重量化预处理场景的易用性（[!7234](https://gitcode.com/cann/ops-math/pull/7234)）。
+    - `HistogramV2` 新增BF16数据类型支持，提升直方图统计场景的数据覆盖与计算精度（[!7174](https://gitcode.com/cann/ops-math/pull/7174)）。
+    - `WeightQuantPreprocess` 的MM MX A8W4数据流新增ScaleB NZ支持，提升权重量化预处理场景的易用性（[!7234](https://gitcode.com/cann/ops-math/pull/7234)）。
 
   - 性能优化：
 
     - 优化 `Sinh` 算子执行性能（[!7368](https://gitcode.com/cann/ops-math/pull/7368)）。
     - 提升 `Cholesky` 算子大批量矩阵分解场景的性能（[!7361](https://gitcode.com/cann/ops-math/pull/7361)）。
 
-<!-- end id6 -->
-<!-- npu="A3,910b" id7 -->
+<!-- end id12 -->
+<!-- npu="A3,910b" id13 -->
 - Atlas A2系列产品和Atlas A3系列产品适配与场景支持：
 
   - 新增算子：
@@ -442,15 +448,15 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
     - 新增 `Hypot` 算子，支持稳定的二维欧几里得范数计算（[!6683](https://gitcode.com/cann/ops-math/pull/6683)）。
   - 算子功能增强：
     - RadixTopk算子支持输出int64类型，提升多模态场景竞争力（[!6335](https://gitcode.com/cann/ops-math/pull/6335)）。
-    - reduce_sum、reduce_mean算子支持多轴batch一致性，保证RL场景一致性（[!120](https://gitcode.com/cann/ops-batchinvariant/pull/120)）（[!121](https://gitcode.com/cann/ops-batchinvariant/pull/121)）。
+    - reduce_sum、reduce_mean算子支持多轴Batch一致性，保证RL场景一致性（[!120](https://gitcode.com/cann/ops-batchinvariant/pull/120)）（[!121](https://gitcode.com/cann/ops-batchinvariant/pull/121)）。
     - aclnnInplaceOne、aclnnInplaceZero支持uint32、uint64，提升接口易用性（[!7014](https://gitcode.com/cann/ops-math/pull/7014)）（[!7016](https://gitcode.com/cann/ops-math/pull/7016)）。
   - 性能优化：
-    - RadixTopk实现DeepSelect算法优化Topk性能（[!7277](https://gitcode.com/cann/ops-math/pull/7277)）。
-<!-- end id7 -->
+    - RadixTopk实现DeepSelect算法优化TopK性能（[!7277](https://gitcode.com/cann/ops-math/pull/7277)）。
+<!-- end id13 -->
 - 工程优化：
   - 支持按芯片架构统一算子注册与编译配置，简化多平台算子构建流程，提升多架构适配效率（[!7080](https://gitcode.com/cann/ops-math/pull/7080)、[!7608](https://gitcode.com/cann/ops-math/pull/7608)、[!7502](https://gitcode.com/cann/ops-math/pull/7502)）。
-<!-- end id68 -->
-<!-- npu="950" id8 -->
+<!-- end id11 -->
+<!-- npu="950" id14 -->
 #### ops-cv库
 
 - Ascend 950PR&950DT系列产品适配与场景支持：
@@ -461,8 +467,8 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
 
   - 新增算子：
 
-    - CIOU，新增ascend C实现，并开放bBoxes数目为1024倍数的限制（[!2494](https://gitcode.com/cann/ops-cv/pull/2494)）。
-    - 新增 ROIAlign 算子，完善目标检测 ROI 对齐场景支持（[!1310](https://gitcode.com/cann/ops-cv/pull/1310)）。
+    - CIOU，新增Ascend C实现，并放开bBoxes数目为1024倍数的限制（[!2494](https://gitcode.com/cann/ops-cv/pull/2494)）。
+    - 新增ROIAlign算子，完善目标检测ROI对齐场景支持（[!1310](https://gitcode.com/cann/ops-cv/pull/1310)）。
 
   - 算子功能增强：
 
@@ -472,42 +478,44 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
 
     - CombinedNonMaxSuppression优化归约、数据搬运和Workspace使用，提升目标检测后处理性能（[!1712](https://gitcode.com/cann/ops-cv/pull/1712)）。
     - 优化 `ThreeInterpolateBackward` 执行性能，提升精度稳定性（[!3682](https://gitcode.com/cann/ops-cv/pull/3682)）。
-    - 提升 `Yolo` 算子在多种模式、数据类型和 shape 场景下的执行性能（[!3594](https://gitcode.com/cann/ops-cv/pull/3594)）。
+    - 提升 `Yolo` 算子在多种模式、数据类型和shape场景下的执行性能（[!3594](https://gitcode.com/cann/ops-cv/pull/3594)）。
     - 优化 `Rasterizer` 算子的执行性能（[!3773](https://gitcode.com/cann/ops-cv/pull/3773)）。
-    - 优化 `Dilation2DBackpropFilter` 计算精度与小 shape 场景性能（[!3728](https://gitcode.com/cann/ops-cv/pull/3728)）。
+    - 优化 `Dilation2DBackpropFilter` 计算精度与小shape场景性能（[!3728](https://gitcode.com/cann/ops-cv/pull/3728)）。
 
   - 新增特性：
 
     - ONNX插件消除对protobuf的依赖（[!1414](https://gitcode.com/cann/ops-cv/pull/1414)、[!2026](https://gitcode.com/cann/ops-cv/pull/2026)、[!2027](https://gitcode.com/cann/ops-cv/pull/2027)、[!2028](https://gitcode.com/cann/ops-cv/pull/2028)）。
 - 工程优化：
   - 支持按芯片架构统一算子注册与编译配置，简化多平台算子构建流程，提升多架构适配效率（[!2500](https://gitcode.com/cann/ops-cv/pull/2500)、[!2387](https://gitcode.com/cann/ops-cv/pull/2387)）。
-<!-- end id8 -->
-
+<!-- end id14 -->
+<!-- npu="950,A3,910b,910,310p,310b" id15 -->
 #### opbase库
-<!-- npu="950,A3,910b,910,310p,310b" id22 -->
+<!-- npu="950,A3,910b,910,310p,310b" id16 -->
 - 新增特性：
   - ACLNN框架支持强一致性与Batch一致性配置，并支持确定性计算与一致性开关在算子级动态生效（[!631](https://gitcode.com/cann/opbase/pull/631)、[!643](https://gitcode.com/cann/opbase/pull/643)）。
-  - ACLNN 自动框架支持 simplifiedKey 算子 kernel 查找，提升算子 kernel 匹配效率（[!1117](https://gitcode.com/cann/opbase/pull/1117)）。
-  - 支持 hifloat4 与 hifloat4_scale 数据类型，扩展低精度计算场景数据类型能力（[!1002](https://gitcode.com/cann/opbase/pull/1002)）。
-  - ACLNN 支持 AICPU workspace tiling，提升 AICPU 算子 workspace 适配能力（[!1010](https://gitcode.com/cann/opbase/pull/1010)）。
-  - DirectInvoke 支持执行缓存回放，降低重复执行场景的调度与准备开销（[!973](https://gitcode.com/cann/opbase/pull/973)）。
-  - ACLNN 手写框架支持按算子级上报 profiling，提升算子级性能分析定位能力（[!934](https://gitcode.com/cann/opbase/pull/934)）。
-  - 完善 Reduce 类算子调度扩展能力，支持按场景预留栈区资源（[!1201](https://gitcode.com/cann/opbase/pull/1201)）。
-  - 支持 AICPU 算子常量折叠，扩展常量折叠场景覆盖（[!751](https://gitcode.com/cann/opbase/pull/751)）。
-  - OOM storage shape 支持非连续输入场景（[!842](https://gitcode.com/cann/opbase/pull/842)）。
-  - 新增空 perm 场景的 Transpose 图融合优化，提升模型执行效率（[!1079](https://gitcode.com/cann/opbase/pull/1079)）。
-<!-- end id22 -->
-<!-- npu="950" id24 -->
+  - ACLNN自动框架支持simplifiedKey算子kernel查找，提升算子kernel匹配效率（[!1117](https://gitcode.com/cann/opbase/pull/1117)）。
+  - 支持hifloat4与hifloat4_scale数据类型，扩展低精度计算场景数据类型能力（[!1002](https://gitcode.com/cann/opbase/pull/1002)）。
+  - ACLNN支持AI CPU workspace tiling，提升AI CPU算子workspace适配能力（[!1010](https://gitcode.com/cann/opbase/pull/1010)）。
+  - DirectInvoke支持执行缓存回放，降低重复执行场景的调度与准备开销（[!973](https://gitcode.com/cann/opbase/pull/973)）。
+  - ACLNN手写框架支持按算子级上报Profiling，提升算子级性能分析定位能力（[!934](https://gitcode.com/cann/opbase/pull/934)）。
+  - 完善Reduce类算子调度扩展能力，支持按场景预留栈区资源（[!1201](https://gitcode.com/cann/opbase/pull/1201)）。
+  - 支持AI CPU算子常量折叠，扩展常量折叠场景覆盖（[!751](https://gitcode.com/cann/opbase/pull/751)）。
+  - OOM storage shape支持非连续输入场景（[!842](https://gitcode.com/cann/opbase/pull/842)）。
+  - 新增空perm场景的Transpose图融合优化，提升模型执行效率（[!1079](https://gitcode.com/cann/opbase/pull/1079)）。
+<!-- end id16 -->
+<!-- npu="950" id17 -->
 - 性能优化：
   - ReduceProd模板在AR模式归约为单个元素的场景采用树形归约，优化累乘性能（[!690](https://gitcode.com/cann/opbase/pull/690)）。
-  - 优化 Reduce 类算子执行性能，提升批量归约场景效率（[!1113](https://gitcode.com/cann/opbase/pull/1113)）。
-  - 优化 AICPU task 缓存管理，提升高频任务场景下的缓存命中与执行效率（[!1039](https://gitcode.com/cann/opbase/pull/1039)）。
-<!-- end id24 -->
+  - 优化Reduce类算子执行性能，提升批量归约场景效率（[!1113](https://gitcode.com/cann/opbase/pull/1113)）。
+  - 优化AICPU task缓存管理，提升高频任务场景下的缓存命中与执行效率（[!1039](https://gitcode.com/cann/opbase/pull/1039)）。
+<!-- end id17 -->
 - 工程优化：
-  - 完善芯片架构与 SoC 型号映射配置及双语文档，提升多架构配置覆盖与文档一致性（[!1115](https://gitcode.com/cann/opbase/pull/1115)）。
-<!-- npu="950,A3,910b" id69 -->
+  - 完善芯片架构与SoC型号映射配置及双语文档，提升多架构配置覆盖与文档一致性（[!1115](https://gitcode.com/cann/opbase/pull/1115)）。
+<!-- end id15 -->
+
+<!-- npu="950,A3,910b" id18 -->
 #### ops-nn库
-<!-- npu="A3,910b" id9 -->
+<!-- npu="A3,910b" id19 -->
 - Atlas A2系列产品和Atlas A3系列产品适配与场景支持：
   - 性能优化：
     - ScatterNdUpdate针对重复索引集中在少量目标行的场景，优化核间负载均衡，减少更新数据的重复搬运（[!14621](https://gitcode.com/cann/ops-nn/pull/14621)）。
@@ -516,8 +524,8 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
   - 算子功能增强：
     - aclnnInplaceIndexFill在原有FP16等数据类型的基础上，新增对INT8、UINT8和DOUBLE的支持（[!14101](https://gitcode.com/cann/ops-nn/pull/14101)）。
     - FusedMatmul支持矩阵乘（MM）或批量矩阵乘（BMM）与ReLU激活函数融合计算（[!14658](https://gitcode.com/cann/ops-nn/pull/14658)）。
-<!-- end id9 -->
-<!-- npu="950" id10 -->
+<!-- end id19 -->
+<!-- npu="950" id20 -->
 - Ascend 950PR&950DT系列产品适配与场景支持：
   - 新增算子：
     - UnionSparseGen，面向MiniMax稀疏注意力（MSA）推理前处理，将同一请求内相邻Query选中的KV块合并去重，输出块索引、有效块数和逐Token可见性掩码（[!14010](https://gitcode.com/cann/ops-nn/pull/14010)）。
@@ -526,16 +534,17 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
     - BatchNormGradV3在Ascend 950上支持推理模式（is_training=false）按output_mask融合计算dx、dweight、dbias，替代小算子组合（[!19448](https://gitcode.com/cann/ops-nn/pull/19448)）。
   - 性能优化：
     - Foreach系列算子Ascend 950性能优化：新增或迁移RegBase平坦实现、采用误差补偿0-ULP模式并优化长尾小张量与标量列表批量处理（[!15869](https://gitcode.com/cann/ops-nn/pull/15869)、[!17466](https://gitcode.com/cann/ops-nn/pull/17466)）。
-<!-- end id10 -->
-<!-- end id69 -->
-<!-- npu="950,A3,910b" id70 -->
+<!-- end id20 -->
+<!-- end id18 -->
+
+<!-- npu="950,A3,910b" id21 -->
 #### ops-transformer库
-<!-- npu="A3,910b" id11 -->
+<!-- npu="A3,910b" id22 -->
 - Atlas A2系列产品和Atlas A3系列产品适配与场景支持：
   - 新增算子：
     - MsaIndexScore，支持对MiniMax稀疏注意力（MSA）中的稀疏块进行重要性评分（[!9503](https://gitcode.com/cann/ops-transformer/pull/9503)）。
-    - text_gated_residual算子，融合分组RMSNorm、低秩down/SiLU/up、sigmoid 混合和可选inject，输出mixed（[!15380](https://gitcode.com/cann/ops-transformer/pull/15380)）。
-    - text_gated_residual_grad算子，根据混合输出和注入输出的上游梯度，以及前向保存的张量，计算输入x和权重wDown、wUp、wGate、gamma 的梯度。（[!15084](https://gitcode.com/cann/ops-transformer/pull/15084)）。
+    - text_gated_residual算子，融合分组RMSNorm、低秩down/SiLU/up、sigmoid混合和可选inject，输出mixed（[!15380](https://gitcode.com/cann/ops-transformer/pull/15380)）。
+    - text_gated_residual_grad算子，根据混合输出和注入输出的上游梯度，以及前向保存的张量，计算输入x和权重wDown、wUp、wGate、gamma的梯度（[!15084](https://gitcode.com/cann/ops-transformer/pull/15084)）。
     - CompressorGrad，Compressor算子的反向，计算输入X、权重W_KV/W_Gate与位置编码Ape的梯度（[!13295](https://gitcode.com/cann/ops-transformer/pull/13295)）。
     - SparseFlashMlaSoftmaxL1Norm，计算SparseFlashMla注意力的Softmax L1Norm结果，支持Compressed Attention及Sparse Compressed Attention场景（[!16141](https://gitcode.com/cann/ops-transformer/pull/16141)）。
   - 算子功能增强：
@@ -545,31 +554,31 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
     - GenericBlockSparseAttention算子规格扩展（[!14513](https://gitcode.com/cann/ops-transformer/pull/14513)）。
     - GenericBlockSparseAttention算子支持INT8量化（[!15366](https://gitcode.com/cann/ops-transformer/pull/15366)）。
     - GenericBlockSparseAttention算子支持union模式（[!15473](https://gitcode.com/cann/ops-transformer/pull/15473)）。
-    - AttentionUpdate算子支持单个tensor输入和非连续（[!14910](https://gitcode.com/cann/ops-transformer/pull/14910)）。
+    - AttentionUpdate算子支持单个Tensor输入和非连续（[!14910](https://gitcode.com/cann/ops-transformer/pull/14910)）。
     - SMLA算子N1支持1~128泛化（[!15654](https://gitcode.com/cann/ops-transformer/pull/15654)）。
     - SFA算子N1支持1~128泛化（[!14777](https://gitcode.com/cann/ops-transformer/pull/14777)）。
     - QuantSparseFlashAttention算子支持1~128泛化（[!14771](https://gitcode.com/cann/ops-transformer/pull/14771)）。
     - MixedQuantSparseFlashMla CSA算子支持A16C8 int8伪量化（[!15357](https://gitcode.com/cann/ops-transformer/pull/15357)）。
-    - SparseFlashAttention算子支持rope dim=0/lse/首轴非连续（[!15000](https://gitcode.com/cann/ops-transformer/pull/15000)）。
-    - GMM 多tensor场景支持专家数泛化至1024（[!15870](https://gitcode.com/cann/ops-transformer/pull/15870)）。
+    - SparseFlashAttention算子支持RoPE dim=0/lse/首轴非连续（[!15000](https://gitcode.com/cann/ops-transformer/pull/15000)）。
+    - GMM多Tensor场景支持专家数泛化至1024（[!15870](https://gitcode.com/cann/ops-transformer/pull/15870)）。
     - SparseFlashMla支持TopkIndex=2051（[!15876](https://gitcode.com/cann/ops-transformer/pull/15876)）。
     - SMLA算子支持CSA cmpRatio=1/2（[!12160](https://gitcode.com/cann/ops-transformer/pull/12160)）。
-    - QuantSparseFlashAttention算子支持rope dim=0/lse/首轴非连续（[!15894](https://gitcode.com/cann/ops-transformer/pull/15894)）。
+    - QuantSparseFlashAttention算子支持RoPE dim=0/lse/首轴非连续（[!15894](https://gitcode.com/cann/ops-transformer/pull/15894)）。
     - SFAG算子N1支持1~128泛化（[!15974](https://gitcode.com/cann/ops-transformer/pull/15974)）。
     - SparseLightningIndexerGradKLLoss算子N1支持1~128泛化（[!15852](https://gitcode.com/cann/ops-transformer/pull/15852)）。
     - SparseFlashMlaGrad算子支持TopkIndex=2051（[!14136](https://gitcode.com/cann/ops-transformer/pull/14136)）。
     - GenericBlockSparseAttentionGrad算子新增QSA语义，支持q_gather_kv和尾轴必选逻辑（[!14124](https://gitcode.com/cann/ops-transformer/pull/14124)）。
   - 性能优化：
     - FlashAttentionScore算子长序列性能优化（[!14125](https://gitcode.com/cann/ops-transformer/pull/14125)）。
-    - FusedInferAttentionScore算子BSND场景性能优化（[!15037](https://gitcode.com/cann/ops-transformer/pull/15037)）（[!15591](https://gitcode.com/cann/ops-transformer/pull/15591)）（[!17034](https://gitcode.com/cann/ops-transformer/pull/17034)）
+    - FusedInferAttentionScore算子BSND场景性能优化（[!15037](https://gitcode.com/cann/ops-transformer/pull/15037)）（[!15591](https://gitcode.com/cann/ops-transformer/pull/15591)）（[!17034](https://gitcode.com/cann/ops-transformer/pull/17034)）。
     - QuantSparseFlashAttention算子性能优化（[!14771](https://gitcode.com/cann/ops-transformer/pull/14771)）。
-<!-- end id11 -->
-<!-- npu="950" id12 -->
+<!-- end id22 -->
+<!-- npu="950" id23 -->
 - Ascend 950PR&950DT系列产品适配与场景支持：
   - 新增算子：
     - KdaInputProj，融合Recurrent KDA推理前处理中的Q、K、V、beta、gate和g投影计算（[!12074](https://gitcode.com/cann/ops-transformer/pull/12074)、[!12082](https://gitcode.com/cann/ops-transformer/pull/12082)、[!12099](https://gitcode.com/cann/ops-transformer/pull/12099)）。
-    - text_gated_residual算子，融合分组RMSNorm、低秩down/SiLU/up、sigmoid 混合和可选inject，输出mixed（[!15380](https://gitcode.com/cann/ops-transformer/pull/15380)）。
-    - text_gated_residual_grad算子，根据混合输出和注入输出的上游梯度，以及前向保存的张量，计算输入x和权重wDown、wUp、wGate、gamma 的梯度。（[!15084](https://gitcode.com/cann/ops-transformer/pull/15084)）。
+    - text_gated_residual算子，融合分组RMSNorm、低秩down/SiLU/up、sigmoid混合和可选inject，输出mixed（[!15380](https://gitcode.com/cann/ops-transformer/pull/15380)）。
+    - text_gated_residual_grad算子，根据混合输出和注入输出的上游梯度，以及前向保存的张量，计算输入x和权重wDown、wUp、wGate、gamma的梯度（[!15084](https://gitcode.com/cann/ops-transformer/pull/15084)）。
   - 算子功能增强：
     - RecurrentKda面向解码和多Token预测（MTP）场景，在短序列递归前向计算中支持变长输入和MTP状态槽位复用（[!10250](https://gitcode.com/cann/ops-transformer/pull/10250)）。
     - GenericBlockSparseAttention算子规格扩展（[!14151](https://gitcode.com/cann/ops-transformer/pull/14151)）。
@@ -579,7 +588,7 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
     - GenericBlockSparseAttention算子支持union模式（[!15473](https://gitcode.com/cann/ops-transformer/pull/15473)）。
     - BlockSparseAttention算子支持HIFP8量化（[!12829](https://gitcode.com/cann/ops-transformer/pull/12829)）。
     - BlockSparseAttention算子支持MXFP8量化（[!12238](https://gitcode.com/cann/ops-transformer/pull/12238)）。
-    - AttentionUpdate算子支持单个tensor输入和非连续（[!14910](https://gitcode.com/cann/ops-transformer/pull/14910)）。
+    - AttentionUpdate算子支持单个Tensor输入和非连续（[!14910](https://gitcode.com/cann/ops-transformer/pull/14910)）。
     - mrope算子mrope_section属性支持[8,12,12][16,16,16,16]，cachemode支持0和1（[!15228](https://gitcode.com/cann/ops-transformer/pull/15228)）。
     - GenericBlockSparseAttentionGrad算子支持确定性计算（[!16039](https://gitcode.com/cann/ops-transformer/pull/16039)）。
     - GenericBlockSparseAttentionGrad算子新增QSA语义，支持q_gather_kv和尾轴必选逻辑（[!14124](https://gitcode.com/cann/ops-transformer/pull/14124)）。
@@ -587,60 +596,60 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
     - BlockSparseAttentionGrad算子支持确定性计算（[!11715](https://gitcode.com/cann/ops-transformer/pull/11715)）。
   - 性能优化：
     - GenericBlockSparseAttention算子FP8性能优化（[!15776](https://gitcode.com/cann/ops-transformer/pull/15776)）。
-<!-- end id12 -->
-<!-- end id70 -->
+<!-- end id23 -->
+<!-- end id21 -->
 
-<!-- npu="950,A3,910b" id80 -->
+<!-- npu="950" id24 -->
 ### 领域加速库
-<!-- npu="950,A3,910b" id81 -->
+
 #### Ascend Signal Processing Boost加速库
-<!-- npu="950" id83 -->
+
 - Ascend 950PR&950DT系列产品适配与场景支持：
   - 性能优化：
     - FFT 2D C2C通用短维GEMM路径融合流水性能优化（[!239](https://gitcode.com/cann/sip/pull/239)）。
     - FFT 2D C2R/R2C通用2次幂路径及MIX等路径场景性能优化（[!332](https://gitcode.com/cann/sip/pull/332)、[!274](https://gitcode.com/cann/sip/pull/274)、[!230](https://gitcode.com/cann/sip/pull/230)）。
-<!-- end id83 -->
-<!-- end id81 -->
-<!-- end id80 -->
+<!-- end id24 -->
 
-<!-- npu="950,A3,910b" id71 -->
+<!-- npu="950,A3,910b" id25 -->
 ### 图引擎
-<!-- npu="950,A3,910b" id54 -->
+<!-- npu="950,A3,910b" id26 -->
 #### 图模式
 
 - 新增支持输入拷贝与计算Overlap，避免静态图下同步拷贝浪费前序计算覆盖H2D的时间窗口，提升输入多场景的整体性能（[!5187](https://gitcode.com/cann/ge/pull/5187)、[!5228](https://gitcode.com/cann/ge/pull/5228)）。
 - 新增支持OM2离线模型格式，编译期生成模型专属C++加载执行代码并打包为可解压查看的ZIP，结构透明可读、加载更快、依赖更小，且沿用aclmdl接口（[!819](https://gitcode.com/cann/ge/pull/819)、[!4974](https://gitcode.com/cann/ge/pull/4974)）。
 - 新增支持自动融合ATC离线场景输入动态shape，编译期产出主执行体与兜底执行体并写入同一OM，运行期按guard命中安全选路，未命中时无感回退（[!5748](https://gitcode.com/cann/ge/pull/5748)、[!5859](https://gitcode.com/cann/ge/pull/5859)）。
-<!-- end id54 -->
-<!-- npu="950" id55 -->
+<!-- end id26 -->
+<!-- npu="950" id27 -->
 #### 自动融合
 
 - 新增支持VV融合能力增强，支持Gather与Norm类算子融合及多gather水平融合（[!2329](https://gitcode.com/cann/graph-autofusion/pull/2329)、[!3030](https://gitcode.com/cann/graph-autofusion/pull/3030)）。
 - 新增支持CV融合能力增强，Inductor+tf路径支持MatMul输出n轴broadcast融合（动静态）与m轴全载融合（静态shape），tf路径支持动态shape CV融合，Inductor支持gmm+relu融合（[!4065](https://gitcode.com/Ascend/torchair/pull/4065)、[!2842](https://gitcode.com/cann/graph-autofusion/pull/2842)、[!2779](https://gitcode.com/cann/graph-autofusion/pull/2779)）。
 - 新增支持编译性能和调度性能优化，Inductor路径VV融合launch方式与<<<>>>解耦，CV场景支持改用rtlaunch（[!2509](https://gitcode.com/cann/graph-autofusion/pull/2509)、[!2591](https://gitcode.com/cann/graph-autofusion/pull/2591)）。
-<!-- end id55 -->
-<!-- end id71 -->
-<!-- npu="950" id25 -->
+<!-- end id27 -->
+<!-- end id25 -->
+
+<!-- npu="950" id28 -->
 ### 算子编程
 
 #### 关键特性
 
-<!-- npu="950" id13 -->
+<!-- npu="950" id29 -->
 - C API：
   - <term>Ascend 950PR&950DT系列产品</term>新增`asc_lock`和`asc_unlock`接口（[!5216](https://gitcode.com/cann/asc-devkit/pull/5216)），并补全部分接口及接口支持的数据类型（[!5168](https://gitcode.com/cann/asc-devkit/pull/5168)）。
-<!-- end id13 -->
+<!-- end id29 -->
 - Tensor API：
   - 新增conv2D功能（[!4239](https://gitcode.com/cann/asc-devkit/pull/4239)）。
-<!-- npu="950" id14 -->
+<!-- npu="950" id30 -->
 - SuperKernel：
   - 支持<term>Ascend 950PR&950DT系列产品</term>npugraph_ex路径的SuperKernel功能（[!430](https://gitcode.com/cann/graph-autofusion/pull/430)）。
-<!-- end id14 -->
+<!-- end id30 -->
 - 基础API：
   - Ascend C支持SIMD VF内FIFO方式的dump、printf和assert（[!4829](https://gitcode.com/cann/asc-devkit/pull/4829)）。
 - SIMT API：
   - 优化API精度，支持subnormal（[!6028](https://gitcode.com/cann/asc-devkit/pull/6028)）。
 - 通信API：
   - 新增AIN接口，提供基于对称window的Put/Get/Signal/Flush等单边通信及barrier同步能力（[!59](https://gitcode.com/cann/asc-comm/pull/59)）。
+
 #### 样例更新
 
 - C API样例：
@@ -649,10 +658,10 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
   - 新增卷积样例，配套conv2D功能（[!4316](https://gitcode.com/cann/asc-devkit/pull/4316)）。
 - 通信API样例：
   - 新增AIN的basic_ring样例，演示多卡环形场景下AIV Kernel通过AIN接口调用Put/Get进行点对点单边通信（[!80](https://gitcode.com/cann/asc-comm/pull/80)）。
-<!-- end id25 -->
-<!-- npu="950,A3,910b" id72 -->
+<!-- end id28 -->
+<!-- npu="950,A3,910b" id31 -->
 ### PyPTO
-<!-- npu="950" id15 -->
+<!-- npu="950" id32 -->
 #### 支持Ascend 950PR&950DT系列产品上使用PyPTO Pro开发算子
 
 - 新增PyPTO Pro融合算子开发接口：
@@ -663,77 +672,84 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
 
 - 新增PyPTO Pro算子网络接入能力：
   - 支持eager模式直调（[!4695](https://gitcode.com/cann/pypto/pull/4695)）。
-<!-- end id15 -->
-<!-- npu="950,A3,910b" id26 -->
+<!-- end id32 -->
+<!-- npu="950,A3,910b" id33 -->
 #### PyPTO Tensor编程方式持续完善
 
 - 新增功能支持：
   - IR重构，`@pypto.frontend.jit` 已默认切换为新IR（[!5152](https://gitcode.com/cann/pypto/pull/5152)）。
 - 性能优化：
-  <!-- npu="950" id20 -->
+  <!-- npu="950" id34 -->
   - TopK API在<term>Ascend 950PR&950DT系列产品</term>上的RadixSelect算法路径优化，通过缩减指令数提升排序性能（[!5239](https://gitcode.com/cann/pypto/pull/5239)）。
-  <!-- end id20 -->
-<!-- end id26 -->
-<!-- end id72 -->
-<!-- npu="950,A3,910b" id27 -->
+  <!-- end id34 -->
+<!-- end id33 -->
+<!-- end id31 -->
+<!-- npu="950,A3,910b" id35 -->
 ### 运行时
 
-<!-- npu="950" id90 -->
+<!-- npu="950" id36 -->
 - <term>Ascend 950PR&950DT系列产品</term>在机密计算模式下支持Host与Device之间的双向数据加密传输。该特性支持UB互联，CTR模式下可通过预生成密钥流降低加解密开销（[#1039](https://gitcode.com/cann/runtime/issues/1039)）。
-<!-- end id90 -->
+<!-- end id36 -->
+
 - <term>Atlas A2系列产品</term>、<term>Atlas A3系列产品</term>和<term>Ascend 950PR系列产品</term>支持跨进程快照管理。在同一台Linux主机上，外部工具可通过PID锁定和解锁目标进程，备份和恢复其Device资源，并查询快照状态和快照线程ID（[!6205](https://gitcode.com/cann/runtime/pull/6205)）。
-<!-- end id27 -->
-<!-- npu="950,A3,910b" id73 -->
+<!-- end id35 -->
+<!-- npu="950,A3,910b,910,310p,310b" id37 -->
 ### 通信库
-<!-- npu="950" id16 -->
+<!-- npu="950" id38 -->
 #### 集合通信
 
-- <term>Ascend 950PR&950DT系列产品</term>支持在experimental目录扩展自定义算法，提升生态扩展易用性([!2734](https://gitcode.com/cann/hccl/pull/2734))。
-<!-- end id16 -->
-
+- <term>Ascend 950PR&950DT系列产品</term>支持在experimental目录扩展自定义算法，提升生态扩展易用性（[!2734](https://gitcode.com/cann/hccl/pull/2734)）。
+<!-- end id38 -->
+<!-- npu="950" id39 -->
 #### HIXL单边通信
-<!-- npu="950" id28 -->
-- HIXL新增UB_RTP传输协议支持，用于昇腾950平台NPU之间的数据传输([!612](https://gitcode.com/cann/hixl/pull/612)、[!818](https://gitcode.com/cann/hixl/pull/818))。
-<!-- end id28 -->
 
+- HIXL新增UB_RTP传输协议支持，用于昇腾950平台NPU之间的数据传输（[!612](https://gitcode.com/cann/hixl/pull/612)、[!818](https://gitcode.com/cann/hixl/pull/818)）。
+<!-- end id39 -->
+<!-- npu="950,A3,910b,910,310p,310b" id40 -->
 ### PTO虚拟指令集
-<!-- npu="950,A3,910b" id35 -->
+<!-- npu="950,A3,910b" id41 -->
 - 基础Vector&Cube指令：
-   <!-- npu="950" id56 -->
+   <!-- npu="950" id42 -->
   - 新增支持64位数据类型（[!1711](https://gitcode.com/cann/pto-isa/pull/1711)、[!1585](https://gitcode.com/cann/pto-isa/pull/1585)、[!1428](https://gitcode.com/cann/pto-isa/pull/1428)）。
-  <!-- end id56 -->
-  <!-- npu="950,A3,910b" id57 -->
+  <!-- end id42 -->
+  <!-- npu="950,A3,910b" id43 -->
   - TMOV/TEXTRACT/TINSERT新增支持布局格式转换（[!1450](https://gitcode.com/cann/pto-isa/pull/1450)、[!1459](https://gitcode.com/cann/pto-isa/pull/1459)、[!1718](https://gitcode.com/cann/pto-isa/pull/1718)）。
   - TPUSH/TPOP新增奇数切分（[!1380](https://gitcode.com/cann/pto-isa/pull/1380)）。
-  <!-- end id57 -->
-<!-- end id35 -->
+  <!-- end id43 -->
+<!-- end id41 -->
+<!-- npu="950,A3,910b,910,310p,310b" id44 -->
 - 通信类指令：
-  <!-- npu="950" id58 -->
+  <!-- npu="950" id45 -->
   - TPUT_ASYNC、TGET_ASYNC增加A5基于1825网卡的跨机RDMA通信能力（[!1374](https://gitcode.com/cann/pto-isa/pull/1374)）。
-  <!-- end id58 -->
-  <!-- npu="950,A3,910b" id59 -->
+  <!-- end id45 -->
+  <!-- npu="950,A3,910b" id46 -->
   - 新增TPUT_ASYNC_NOTIFY指令（[!1516](https://gitcode.com/cann/pto-isa/pull/1516)）。
-  <!-- end id59 -->
-<!-- npu="A3,910b" id60 -->
+  <!-- end id46 -->
+<!-- npu="A3,910b" id47 -->
 - CostModel仿真：接入A2A3全量耗时PTO ISA指令性能预测，实现cycles 90%+预测准确度（[!1674](https://gitcode.com/cann/pto-isa/pull/1674)）。
-<!-- end id60 -->
-<!-- npu="950,A3,910b,910,310p,310b" id61 -->
+<!-- end id47 -->
+<!-- npu="950,A3,910b,910,310p,310b" id48 -->
 - CPU-SIM：随NPU同步新增CPU仿真指令。
-<!-- end id61 -->
-<!-- end id73 -->
-<!-- npu="950,A3,910b" id75 -->
+<!-- end id48 -->
+<!-- end id44 -->
+<!-- end id40 -->
+<!-- end id37 -->
+
+<!-- npu="950,A3,910b" id49 -->
+<!-- npu="950,A3,910b" id50 -->
 ### 调试与分析工具
-<!-- npu="950,A3,910b" id36 -->
+
 - Profiling自动分析Skill优化：统一多流分析报告模板，补充单Rank通信耗时展示，并增强性能指标输入校验，提升Profiling自动分析结果的完整性、准确性和Agent使用体验（[!868](https://gitcode.com/cann/oam-tools/pull/868)、[!1179](https://gitcode.com/cann/oam-tools/pull/1179)、[!1248](https://gitcode.com/cann/oam-tools/pull/1248)）。
 - Profiling数据采集性能优化：支持Host侧批量上报addinfo，优化Report无锁队列和批次快路径，降低满缓冲场景下的业务线程阻塞；Device Profiling库移除AICPU附加信息背景线程，减少中间缓存和线程调度开销；同时优化ProfReportAdditionalInfo定长数据的清零与拷贝路径，降低Profiling上报开销（[!5573](https://gitcode.com/cann/runtime/pull/5573)、[!5962](https://gitcode.com/cann/runtime/pull/5962)、[!6107](https://gitcode.com/cann/runtime/pull/6107)、[!6330](https://gitcode.com/cann/runtime/pull/6330)、[!7810](https://gitcode.com/cann/runtime/pull/7810)、[!7912](https://gitcode.com/cann/runtime/pull/7912)）。
-<!-- end id36 -->
+<!-- end id50 -->
+<!-- npu="950,A3,910b" id51 -->
 ### 维测能力
-<!-- npu="950,A3,910b" id37 -->
-- msaicerr能力和Agent数据亲和能力增强：增强shape sample、format port和tilingKey等关键信息解析能力，补充错误定位日志和report路径诊断信息，并完善动态workspace处理，提升msaicerr对复杂AICore Error场景的分析能力以及诊断数据的结构化程度和Agent可读性（[!728](https://gitcode.com/cann/oam-tools/pull/728)、[!967](https://gitcode.com/cann/oam-tools/pull/967)、[!1169](https://gitcode.com/cann/oam-tools/pull/1169)、[!1185](https://gitcode.com/cann/oam-tools/pull/1185)、[!1254](https://gitcode.com/cann/oam-tools/pull/1254)）。
+
+- msaicerr能力和Agent数据亲和能力增强：增强shape sample、format port和tilingKey等关键信息解析能力，补充错误定位日志和report路径诊断信息，并完善动态workspace处理，提升msaicerr对复杂AI Core Error场景的分析能力以及诊断数据的结构化程度和Agent可读性（[!728](https://gitcode.com/cann/oam-tools/pull/728)、[!967](https://gitcode.com/cann/oam-tools/pull/967)、[!1169](https://gitcode.com/cann/oam-tools/pull/1169)、[!1185](https://gitcode.com/cann/oam-tools/pull/1185)、[!1254](https://gitcode.com/cann/oam-tools/pull/1254)）。
 - adump功能增强：支持PCIe Through内存算子Dump、超大Tensor打印和落盘，完善多卡场景设备识别、Host/Device地址处理及异常Dump链路，修复RTS DataDump卡死、拷贝线程和缓冲区分配问题，提升adump在大数据量、多卡及异常场景下的可用性和稳定性（[!6010](https://gitcode.com/cann/runtime/pull/6010)、[!6098](https://gitcode.com/cann/runtime/pull/6098)、[!6879](https://gitcode.com/cann/runtime/pull/6879)、[!7470](https://gitcode.com/cann/runtime/pull/7470)、[!7681](https://gitcode.com/cann/runtime/pull/7681)、[!7702](https://gitcode.com/cann/runtime/pull/7702)）。
-<!-- end id37 -->
-<!-- end id75 -->
-<!-- npu="950,A3,910b,910,310p,310b" id38 -->
+<!-- end id51 -->
+<!-- end id49 -->
+<!-- npu="950,A3,910b,910,310p,310b" id52 -->
 ## 删除和废弃特性
 
 ### 说明
@@ -747,7 +763,7 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
 #### C API
 
 - 废弃所有以`_sync`结尾的同步接口（[!5789](https://gitcode.com/cann/asc-devkit/pull/5789)）。
-- 废弃v1～v4接口，并提供对应的替代接口（[!3710](https://gitcode.com/cann/asc-devkit/pull/3710)）。
+- 废弃v1~v4接口，并提供对应的替代接口（[!3710](https://gitcode.com/cann/asc-devkit/pull/3710)）。
 - 废弃`asc_get_block_num`和`asc_get_block_idx`接口，指引用户使用编译器关键字（[!5216](https://gitcode.com/cann/asc-devkit/pull/5216)）。
 
 #### SIMT API
@@ -758,7 +774,7 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
 
 - 不兼容变更
 
-  自CANN 9.2.0起，在 Ascend 950PR 和 Ascend 950DT 系列产品的 SIMD 及 SIMD 与 SIMT 混合编程场景中，Device 侧 `constexpr` 函数调用的子函数必须标记为 `constexpr` 或 `__callee__`，否则编译器将产生告警，后续版本将升级为编译报错。相关代码写法请参考[《constexpr 函数的调用约束》](https://gitcode.com/cann/asc-devkit/blob/9.3.0/docs/zh/guide/technical_appendix/cpp_standard_support/cpp_language_restrictions/general_restrictions.md#constexpr%E5%87%BD%E6%95%B0%E7%9A%84%E8%B0%83%E7%94%A8%E7%BA%A6%E6%9D%9F)。
+  自CANN 9.2.0起，在 Ascend 950PR 和 Ascend 950DT系列产品的 SIMD 及 SIMD 与 SIMT 混合编程场景中，Device 侧 `constexpr` 函数调用的子函数必须标记为 `constexpr` 或 `__callee__`，否则编译器将产生告警，后续版本将升级为编译报错。相关代码写法请参考《[constexpr 函数的调用约束](https://gitcode.com/cann/asc-devkit/blob/9.3.0/docs/zh/guide/technical_appendix/cpp_standard_support/cpp_language_restrictions/general_restrictions.md#constexpr%E5%87%BD%E6%95%B0%E7%9A%84%E8%B0%83%E7%94%A8%E7%BA%A6%E6%9D%9F)》。
 
 ### 运行时
 
@@ -810,7 +826,7 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
 | rtStreamSetMode接口从${install_path}/ascend-toolkit/latest/toolkit/include/experiment/runtime/runtime/rt_base.h中废弃 | 使用${install_path}/cann/include/acl/aclrt.h中的aclrtSetStreamFailureMode和aclrtSetStreamOverflowSwitch接口替换 |
 | aclsysGetCANNVersion接口从${install_path}/ascend-toolkit/latest/include/acl/acl.h中废弃 | 使用${install_path}/cann/include/acl/acl.h中的aclsysGetVersionStr和aclsysGetVersionNum接口替换 |
 | libascendcl.so从${install_path}/ascend-toolkit/latest/lib64中废弃 | 使用${install_path}/cann/lib64中的libacl_rt.so、libacl_mdl.so、libacl_op_executor.so库文件替换 |
-<!-- npu="950" id17 -->
+<!-- npu="950" id53 -->
 ### 图引擎
 
 **以下目录、文件和接口等在CANN 8.5.0中被标记为废弃，计划在2026.12.30之后的版本删除。**
@@ -821,7 +837,7 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
 | ${install_path}/ascend-toolkit/latest/compiler/python/func2graph | ${install_path}/cann/x86_64-linux/python目录下的func2graph |
 
 自Ascend 950PR&950DT系列产品开始，aclblas和aclop接口不推荐使用，后续版本将逐步废弃，建议迁移至对应的aclnn算子接口。
-<!-- end id17 -->
+<!-- end id53 -->
 ### 算子库
 
 - **不兼容变更**：
@@ -915,141 +931,179 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
 | 废弃的目录、文件和接口                                       | 替换的目录、文件和接口                                       |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | ASCEND_SLOG_PRINT_TO_STDOUT环境变量 | ASCEND_LOG_PRINT_TO_STDOUT环境变量 |
-<!-- end id38 -->
-<!-- npu="950,A3,910b" id76 -->
-
-
+<!-- end id52 -->
+<!-- npu="950,A3,910b" id54 -->
+<!-- npu="950" id55 -->
 ## 已知问题
 
-问题一：相同的卡数在跨超集合通信2MB~33MB小包场景下，Ascend 950PR&950DT系列产品相比Atlas A3系列产品AllToAll算子性能存在劣化
+问题一：
+【问题描述】：相同的卡数在跨超集合通信2MB~33MB小包场景下，Ascend 950PR&950DT系列产品相比Atlas A3系列产品AllToAll算子性能存在劣化。
+
 【引入版本】CANN 9.2.0
+
 【缺陷影响】跨超场景，AllToAll算子小包性能非最优
+
 【规避方案】不涉及
 
-问题二：多线程调用aclrtSetDeviceFlags接口设置流同步行为模式场景时，若stream超过1024，业务进程会卡住
-【引入版本】CANN 9.2.0
-【缺陷影响】极端异常场景，出现概率极低
-【规避方案】业务侧Kill进程即可
+问题二：
+【问题描述】：多线程调用aclrtSetDeviceFlags接口设置流同步行为模式场景时，若stream超过1024个，业务进程会卡住。
 
+【引入版本】CANN 9.2.0
+
+【缺陷影响】极端异常场景，出现概率极低
+
+【规避方案】业务侧Kill进程即可
+<!-- end id55 -->
+<!-- npu="950,A3,910b" id56 -->
 ## 已修复问题
 
 以下问题在9.3.0版本修复：
-<!-- npu="950,A3,910b" id18 -->
+<!-- npu="950,A3,910b" id57 -->
 - 修复Atlas A2系列产品、Atlas A3系列产品和Ascend 950PR&950DT系列产品NPU MM算子通过GE aclnn fallback回调执行场景下的HF32属性未正确传递至底层导致性能不达预期的问题。
-<!-- end id18 -->
-<!-- npu="A3,910b" id39 -->
+<!-- end id57 -->
+<!-- npu="A3,910b" id58 -->
 - 修复Atlas A2系列产品和Atlas A3系列产品RMSNorm算子在输入shape超过int32最大值有精度误差的问题。
 - 修复Atlas A2系列产品和Atlas A3系列产品matmul算子融合通路转为matmulv2场景下的_deterministic_level属性未继承导致后续节点属性丢失的问题。
 - 修复Atlas A2系列产品和Atlas A3系列产品matmul算子Host端性能劣化场景下的FSDP通信与计算细粒度流水受阻导致模型整体性能下降的问题。
 - 修复FAG算子在EOD场景下存在偶现清空pad不完整的问题。
-<!-- end id39 -->
-<!-- npu="A3" id40 -->
-- 修复Atlas A3系列产品aclgraph aicpu展开HCCL主流和capture主流为同一条stream时，orderStream图规则校验失败的问题。
+<!-- end id58 -->
+<!-- npu="A3" id59 -->
+- 修复Atlas A3系列产品aclgraph AI CPU展开HCCL主流和capture主流为同一条stream时，orderStream图规则校验失败的问题。
 - 修复Atlas A3系列产品AllGatherRingConcurrentDirect算法在大集群规模场景下，主从流任务下发死锁的问题。
-<!-- end id40 -->
-<!-- npu="A3,910b" id41 -->
+<!-- end id59 -->
+<!-- npu="A3,910b" id60 -->
 - 修复Atlas A2系列产品和Atlas A3系列产品导入非主线版本环境变量时RingMLAOperation接口demo运行失败问题。
 - 修复Atlas A2系列产品和Atlas A3系列产品torch_npu.npu_format_cast接口format和shape不匹配的场景下，从拦截fallback到aclop的问题。
-- （**不兼容变更**）修复Atlas A2系列产品和Atlas A3系列产品SparseFlashMLA算子torch接口参数默认值错误的问题（ori_mask_mode、cmp_mask_mode、ori_win_left、ori_win_right）。
-<!-- end id41 -->
-<!-- npu="950" id42 -->
+- （**不兼容变更**）修复Atlas A2系列产品和Atlas A3系列产品SparseFlashMla算子torch接口参数默认值错误的问题（ori_mask_mode、cmp_mask_mode、ori_win_left、ori_win_right）。
+<!-- end id60 -->
+<!-- npu="950" id61 -->
 - 修复Ascend 950PR&950DT系列产品同一个卡同一个进程下，前一次创建成功的通信域ranksize比接下来要创建子通信域的ranksize小的时候导致子通信域创建失败问题。
-<!-- end id42 -->
-<!-- end id76 -->
-<!-- npu="950,A3,910b,910,310p,310b" id77 -->
+<!-- end id61 -->
+<!-- end id56 -->
+<!-- end id54 -->
+<!-- npu="950,A3,910b,910,310p,310b" id62 -->
 ## 文档变更说明
 
-### 编程语言
-<!-- npu="950,A3,910b,910,310p,310b" id43 -->
-#### Ascend C算子开发
+<table>
+  <colgroup>
+    <col style="width: 6%">
+    <col style="width: 18%">
+    <col style="width: 52%">
+    <col style="width: 24%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>序号</th>
+      <th>更新点</th>
+      <th>更新说明</th>
+      <th>相关文档</th>
+    </tr>
+  </thead>
+  <tbody style="font-size:14px">
+    <tr>
+      <td style="font-size:14px">1</td>
+      <td style="font-size:14px">新增/优化Ascend C算子开发章节</td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">算子实践参考CV融合编程新增基于SSBuffer的核间通信介绍。</li><li style="font-size:14px">新增SIMT算子性能优化手段：指令优化——原地加法指令优化、控制流——分支处理predicate优化、内存访问——使用SoA布局提升哈希表查找效率。</li><li style="font-size:14px">新增SIMD算子性能优化手段：使用hifloat8_t实现Matmul性能优化。</li><li style="font-size:14px">新增“Device侧C++语言支持”章节，介绍C++11、C++14、C++17语言特性、Lambda表达式等在Ascend C Device侧的支持情况。</li><li style="font-size:14px">新增编程指南（通信类）章节。</li><li style="font-size:14px">技术附录新增“浮点计算”章节。</li><li style="font-size:14px">新增Tensor API矢量Reg接口编程指南。</li><li style="font-size:14px">算子实践参考补充Tensor API和C API相关案例和说明。</li></ul></td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/programug/Ascendcopdevg/asc-devkit/docs/zh/guide/getting_started/ascend_c_overview_and_learning_path.md">Ascend C算子开发</a></td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">2</td>
+      <td style="font-size:14px">新增/优化Ascend C API章节</td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">增强SIMT VF编程场景的ascendc_asssert接口能力。</li><li style="font-size:14px">新增SIMT API：asc_uintdiv、asc_get_uintdiv_magic_and_shift、__fmaf_ieee_rn、__mul_i32toi64、__dp2a_lo、__dp2a_hi、__dp4a、__asc_bswap16、__asc_bswap32、__asc_bswap64、__funnelshift_l、__funnelshift_lc、__funnelshift_r、__funnelshift_rc、asc_uni。</li><li style="font-size:14px">新增通信类API。</li></ul></td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/API/ascendcopapi/docs/zh/api/api_list.md">Ascend C API</a></td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">3</td>
+      <td style="font-size:14px">重构op_common接口章节</td>
+      <td style="font-size:14px">op_common模块新增特性后，原有接口分类不再适用。现将math、platform、infershape三个子章节合入op_host章节，并新增op_graph接口章节。</td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/API/aolapi/docs/zh/ops-lib/introduction.md">算子库API</a></td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">4</td>
+      <td style="font-size:14px">新增API及环境变量说明</td>
+      <td style="font-size:14px"><ul><li>在Runtime运行时API的“Stream管理”章节新增aclrtNonBlockingLaunchBegin和aclrtNonBlockingLaunchEnd的接口说明。</li><li>在环境变量参考的“资源配置”章节新增ASCEND_RT_LAUNCH_BLOCKING环境变量的说明。</li></ul></td>
+      <td style="white-space: nowrap; font-size:14px"><ul><li><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/API/runtimeapi/docs/zh/api_ref/06_stream_management.md">Runtime运行时API</a></li><li><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/maintenref/envvar/docs/zh/env_vars/ASCEND_RT_LAUNCH_BLOCKING.md">环境变量参考</a></li></ul></td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">5</td>
+      <td style="font-size:14px">新增废弃接口说明</td>
+      <td style="font-size:14px">在Runtime运行时API的“概述”章节增加9.3.0版本废弃接口的说明。</td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/API/runtimeapi/docs/zh/api_ref/01_overview.md">Runtime运行时API</a></td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">6</td>
+      <td style="font-size:14px">新增/优化PTO虚拟指令集章节</td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">重构中英文文档目录结构，统一文档命名。</li><li style="font-size:14px">为大部分 ISA 指令文档及 IR 文档补充产品支持情况，优化 TQUANT、TLOAD、TPUSH/TPOP、TCVT、TREM/TREMS、异步通信等重点指令说明，补充约束、示例及新特性行为。</li><li style="font-size:14px">优化 CPU 模拟器、Tile/ConvTile、快速开始等开发文档，补充架构、内存、ConvTile 及构建排障等说明。</li></ul></td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/compiler/ptoisa/docs/programming_model/machine_model.md">PTO虚拟指令集</a></td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">7</td>
+      <td style="font-size:14px">优化PTOAS章节</td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">新增编译选项说明：支持后端参数透传（-mllvm、-Xbisheng、--bisheng-arg），补充 VMI 快速数学和布局搜索预算选项。</li><li style="font-size:14px">优化自动同步说明，补充运行时地址分配、多槽轮转循环及行访问循环等自动同步规则。</li></ul></td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/compiler/ptoas/overview/what_is_ptoas.md">PTOAS</a></td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">8</td>
+      <td style="font-size:14px">优化AscendNPU IR章节</td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">重构多缓冲配置说明：新增 --multibuffer-mode 按内存层次配置多缓冲数量的说明，并补充旧多缓冲限制选项的废弃及迁移方式。</li><li style="font-size:14px">新增自定义算子自动展平、Sub-Block 切分及相关属性说明。</li><li style="font-size:14px">新增 PipelineV2 说明，更新 CV 流水线模式及选项。</li><li style="font-size:14px">重构 PlanMemory 多级内存分配策略说明，补充各层级复用规则与示例。</li></ul></td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/compiler/AscendNPUIR/docs/source/zh_cn/introduction/introduction.md">AscendNPU IR</a></td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">9</td>
+      <td style="font-size:14px">新增/优化毕昇编译器章节</td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">新增“接口简介”章节，介绍编译器对外提供的编译接口及使用约束。</li><li style="font-size:14px">优化“编译选项”章节，调整章节位置并按工具链职能重新分类组织，修正并统一选项说明。</li><li style="font-size:14px">优化“异构编译指南”章节，聚焦 AI Core/AI CPU 异构编译步骤并补充关键使用须知。</li></ul></td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/compiler/BishengCompiler/atlas_bisheng_10_0002.html">毕昇编译器</a></td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">10</td>
+      <td style="font-size:14px">新增/优化HCCL环境变量与API章节</td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">新增环境变量“HCCL_AICPU_TASK_CACHE_ENABLE”，用于控制HCCL算子的AI CPU任务缓存开关。</li><li style="font-size:14px">新增环境变量“HCCL_USE_NET_LAYER”，指定通信域与允许通信使用的网络拓扑层。</li><li style="font-size:14px">新增“HcclSymWinGetPeerDevicePointer”接口，用于在Host侧获取对称内存窗口中对端Device地址指针。</li></ul></td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/commlib/hcclug/docs/zh/user_guide/hccl_intro.md">HCCL集合通信库</a></td>
+    </tr>
+        <tr>
+      <td style="font-size:14px">10</td>
+      <td style="font-size:14px">新增/优化API章节</td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">新增Host侧task exception回调相关接口HcommExceptionInfoInit、HcommExceptionRegisterCallback与HcommExceptionUnregisterCallback。</li><li style="font-size:14px">新增Host内存映射到Device的接口HcommMemHostMap2Dev、HcommMemHostUnmapFromDev。</li></ul></td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/commlib/commopdev/docs/zh/comm_op_dev_guide/intro.md">通信算子开发</a></td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">11</td>
+      <td style="font-size:14px">删除AMCT相关特性章节</td>
+      <td style="font-size:14px">软件删除，资料同步删除AMCT(Caffe)、AMCT(TensorFlow)和AMCT(TensorFlow,Ascend)章节中的特性。</td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/devaids/amct/atlasamct_16_0001.html">AMCT模型压缩工具</a></td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">12</td>
+      <td style="font-size:14px">ATC参数适配OM2特性</td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">ATC中的参数适配OM2特性。</li><li style="font-size:14px">新增OM2模型介绍。</li><li style="font-size:14px">新增OM2模型内部结构介绍。</li></ul></td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/devaids/atctool/atlasatc_16_0001.html">ATC离线模型编译工具</a></td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">13</td>
+      <td style="font-size:14px">GE图引擎接口中的参数适配OM2特性</td>
+      <td style="font-size:14px">IR_BUILD参数以及options参数适配OM2特性。</td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/API/ascendgraphapi/atlasgeapi_07_0001.html">GE图引擎API</a></td>
+    </tr>
+    <tr>
+      <td style="font-size:14px">14</td>
+      <td style="font-size:14px">新增算子开发工具章节</td>
+      <td style="font-size:14px">新增通路事件过滤使用说明。</td>
+      <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/devaids/optool/MindStudio/26.3.0/zh/user_guide/msot_user_guide.md">算子开发工具</a></td>
+    </tr>
+  </tbody>
+</table>
 
-- 补充L2 Cache切分优化说明（[!5418](https://gitcode.com/cann/asc-devkit/pull/5418)）。
-- 新增NPU架构版本3510新特性使用说明（[!5265](https://gitcode.com/cann/asc-devkit/pull/5265)）。
-- “Aclnn算子工程化开发”章节进行优化调整，增加推荐阅读路径、快速入门等内容（[!3929](https://gitcode.com/cann/asc-devkit/pull/3929)）。
-<!-- end id43 -->
-<!-- npu="950,A3,910b" id44 -->
-#### PyPTO算子开发
-
-新增支持PyPTO Pro开发模式，支持面向Tile操作的Tile编程模型（[!4999](https://gitcode.com/cann/pypto/pull/4999)）。
-<!-- end id44 -->
-<!-- npu="950,A3,910b,910,310p,310b" id45 -->
-#### 图开发
-
-- “自定义算子入图”章节进行特性调整和目录结构调整。
-- 优化“AutoFuse自动融合”章节：
-  - 调整目录结构，新增“快速入门”、“启用AutoFuse”章节，环境变量的详细说明移至“附录”章节。
-  - “启用AutoFuse”章节分两条路径分别介绍自动融合的开启模式，新增Inductor路径下的融合开启方式。
-<!-- end id45 -->
-<!-- npu="950,A3,910b" id46 -->
-### 编译器
-
-#### PTOAS
-
-新增《PTOAS》文档，详细信息请见[PTOAS](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/compiler/ptoas/overview/what_is_ptoas.md)。
-<!-- end id46 -->
-<!-- npu="950,A3,910b,910,310p" id47 -->
-### 通信库
-
-#### HCCL集合通信库
-
-优化三个故障案例：“建链超时”、“notify_wait超时”和“通信域建联超时问题背景”章节（[!2782](https://gitcode.com/cann/hccl/pull/2782)）。
-<!-- end id47 -->
-### API参考
-<!-- npu="950,A3,910b,910,310p,310b" id19 -->
-#### Ascend C API
-
-- “C API”章节重构Ascend 950PR&950DT系列产品资料，细化目录结构和优化资料内部结构，完善接口功能说明、调用示例和约束说明（[!5266](https://gitcode.com/cann/asc-devkit/pull/5266)）。
-- “Tensor API”章节完善cube_compute_load/store、layout_structure、data_move、tensor_structure等资料（[!5134](https://gitcode.com/cann/asc-devkit/pull/5134)）。
-- 优化“SIMT API”章节：
-  - 补充UB复用排布规则说明（[!6077](https://gitcode.com/cann/asc-devkit/pull/6077)）。
-  - 数学库接口更新精度说明（[!6047](https://gitcode.com/cann/asc-devkit/pull/6047)）。
-  - 协作组增加grid_group、thread_group说明（[!4795](https://gitcode.com/cann/asc-devkit/pull/4795)、[!5651](https://gitcode.com/cann/asc-devkit/pull/5651)）。
-  - 新增“SIMT指令理论性能汇总”章节（[!5543](https://gitcode.com/cann/asc-devkit/pull/5543)）。
-  - 新增整型转换函数（[!5170](https://gitcode.com/cann/asc-devkit/pull/5170)）。
-  - 新增SIMT编程场景使用的编译选项（[!5035](https://gitcode.com/cann/asc-devkit/pull/5035)）。
-- 新增“CheckOpResSufficient”章节（[!5766](https://gitcode.com/cann/asc-devkit/pull/5766)）。
-<!-- end id19 -->
-<!-- npu="950,A3,910b" id48 -->
-#### PyPTO API
-
-新增PyPTO Pro API章节（[!4991](https://gitcode.com/cann/pypto/pull/4991)）。
-<!-- end id48 -->
-<!-- npu="950,A3,910b,910,310p,310b" id49 -->
-#### 算子库API
-
-《算子库》手册“算子库 > 算子接口（torch_extension）”新增“NN类接口”章节。
-<!-- end id49 -->
-
-### 调试与分析工具
-<!-- npu="950,A3,910b,910,310p,310b" id50 -->
-#### 性能调优工具
-
-- 目录结构调整，以采集工具为粒度平铺章节。
-- Ascend PyTorch调优工具、MindSpore调优工具、使用TensorFlow框架接口采集性能数据、使用acl Python接口采集性能数据章节调整至各自源文档发布，《性能调优工具》手册在简介中保留跳转链接。
-<!-- end id50 -->
-<!-- npu="950,A3,910b,910,310p,310b" id51 -->
-#### 内存分析工具
-
-- 新增显存OOM分析项，发生OOM时dump最新和最大内存块信息。
-- 支持采集进程显存曲线和整卡显存曲线。
-- 新增Host内存泄漏检测功能资料。
-<!-- end id51 -->
-<!-- npu="950,A3,910b,910,310p,310b" id52 -->
-#### AMCT模型压缩工具
-
-新增[AMCT（acl）](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/devaids/amct/atlasamct_16_0301.html)场景下的量化特性以及接口说明。
-<!-- end id52 -->
-<!-- end id77 -->
-<!-- npu="950,A3,910b,910,310p,310b" id53 -->
+<!-- end id62 -->
+<!-- npu="950,A3,910b,910,310p,310b" id63 -->
 ## 开源软件声明
 
-开源软件声明请查看[开源软件声明](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/maintenref/refdoc/refer003.html)。
+开源软件声明请查看[开源软件声明](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/maintenref/refdoc/refer003.html)。
 
 ## 漏洞修补列表
 
-版本开源及第三方软件漏洞修复情况详见[漏洞修补列表](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/maintenref/refdoc/refer002.html)。
+版本开源及第三方软件漏洞修复情况详见[漏洞修补列表](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/maintenref/refdoc/refer002.html)。
 
 ## 病毒扫描报告
 
-病毒扫描报告请查看[病毒扫描报告](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/maintenref/refdoc/refer004.html)。
-<!-- end id53 -->
+病毒扫描报告请查看[病毒扫描报告](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/maintenref/refdoc/refer004.html)。
+<!-- end id63 -->

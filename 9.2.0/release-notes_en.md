@@ -323,7 +323,7 @@ For the specific operations of independent subpackage upgrade, see [Independent 
 
 ## Key Features
 <!-- npu="950,A3,910b,910,310p,310b" id62 -->
-- **The CANN version mapping assistant is now available in the Ascend community. You can quickly find the matching upstream and downstream software. Click [here](https://www.hiascend.com/developer/download/compatibility) for details.**
+- **The CANN version mapping assistant is now available in the Ascend community. You can quickly find the matching upstream and downstream software. Click [here](https://www.hiascend.com/en-sg/developer/download/compatibility) for details.**
 <!-- end id62 -->
 <!-- npu="950" id1 -->
 - **On <term>Ascend 950PR&950DT products</term>, operators such as Matmul, FA, SFA, and BSA support 8-bit low-precision computation. Operators such as Matmul, GroupedMatmul, and BSA further support 4-bit low-precision computation. This low-precision feature supports key parts of models like DeepSeek, GLM, and Kimi, including model weights, activations, KV cache, and attention. Click [here](https://gitcode.com/cann/docs/blob/9.2.0/docs/en/ops-lib/0_README.md) for details.**
@@ -344,7 +344,7 @@ For the specific operations of independent subpackage upgrade, see [Independent 
 - **The new PyPTO Pro programming mode further empowers operator developers with hardware control. Click [here](https://gitcode.com/cann/pypto/blob/master/docs/en/guide/introduction.md) for details.**
 <!-- end id65 -->
 <!-- npu="950" id4 -->
-- **On <term>Ascend 950PR&950DT products</term>, CATLASS now supports Python-style kernel functions and provides an extensive sample library. Click [here](https://gitcode.com/cann/catlass/blob/master/README.md) for details.**
+- **On <term>Ascend 950PR&950DT products</term>, CATLASS now supports Python-style kernel functions and provides an extensive sample library. Click [here](https://gitcode.com/cann/catlass/blob/master/README_en.md) for details.**
 <!-- end id4 -->
 <!-- npu="950" id66 -->
 - **Operators now support batch consistency computation. Click [here](https://gitcode.com/cann/ops-nn/blob/9.2.0/docs/en/context/batch_consistency.md) for details.**
@@ -928,6 +928,14 @@ The DVPP acceleration function used by the following operator IRs is deprecated:
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 |  Environment variable `ASCEND_SLOG_PRINT_TO_STDOUT` | Environment variable `ASCEND_LOG_PRINT_TO_STDOUT` |
 <!-- end id38 -->
+
+<!-- npu="A3" id78 -->
+## Known Issues
+
+| Issue Symptom | Introduced Version | Defect Impact | Workaround |
+| --- | --- | --- | --- |
+| After the GCC version is upgraded on Atlas A3 products, probabilistic device drop occurs in inference tasks. | CANN 9.2.0 | Probabilistic device drop occurs in high CPU load scenarios. | Upgrade to CANN 9.2.5 |
+<!-- end id78 -->
 <!-- npu="950,A3,910b" id76 -->
 ## Fixed Issues
 

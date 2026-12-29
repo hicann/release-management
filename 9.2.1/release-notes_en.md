@@ -469,6 +469,15 @@ The following operator IRs are deprecated for the DVPP acceleration feature: Cro
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | ASCEND_SLOG_PRINT_TO_STDOUT environment variable | ASCEND_LOG_PRINT_TO_STDOUT environment variable |
 <!-- end id1 -->
+
+<!-- npu="A3" id19 -->
+## Known Issues
+
+| Issue Symptom | Introduced Version | Defect Impact | Workaround |
+| --- | --- | --- | --- |
+| After the GCC version is upgraded on Atlas A3 products, probabilistic device drop occurs in inference tasks. | CANN 9.2.0 | Probabilistic device drop occurs in high CPU load scenarios. | Upgrade to CANN 9.2.5 |
+<!-- end id19 -->
+
 <!-- npu="950,A3,910b" id11 -->
 ## Fixed Issues
 
