@@ -473,6 +473,10 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
 
 <!-- npu="950,A3,910b" id3 -->
 以下问题在9.2.5版本修复：
+- 修复Ascend950PR&950DT系列产品在多线程开启下概率性出现segment fault的问题([!7162](https://gitcode.com/cann/hcomm/pull/7162))。
+- 修复Ascend950PR&950DT系列产品Dispatch Fullmesh V2模板算子整网运行过程中出现MTE越界的问题([!16781](https://gitcode.com/cann/ops-transformer/pull/16781))。
+- 修复Ascend950PR&950DT系列产品在多线程下开启自动融合的断图功能时，断图符号推导不能读取ge.socVersion的问题([!6489](https://gitcode.com/cann/ge/pull/6489))。
+- 修复Ascend950PR&950DT系列产品在NDR模式通信场景下，跨超节点host dpu（roce）由于时序异常导致偶现精度异常的问题([!4613](https://gitcode.com/cann/hccl/pull/4613))。
 
 <!-- npu="910b" id5 -->
 - 修复Atlas A2系列产品在编译工程时生成的SOC的py文件为非当前SOC的文件的问题([!17200](https://gitcode.com/cann/ops-nn/pull/17200))。
