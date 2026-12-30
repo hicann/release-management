@@ -358,7 +358,7 @@ Starting from Ascend 950, the aclblas and aclop APIs are no longer recommended. 
 
 | Deprecated Item | Replacement Item |
 | ------------------------------------------------------------ | ------------------------------------------------ |
-| aclnnGroupedMatMulAllReduce API | aclnnMatmulAllReduce |
+| aclnnGroupedMatMulAllReduce API | No replacement available |
 | aclnnGroupedMatmul, aclnnGroupedMatmulV2, aclnnGroupedMatmulV3, and aclnnGroupedMatmulV4 APIs | aclnnGroupedMatmulV5 |
 | aclnnFusedInferAttentionScore, aclnnFusedInferAttentionScoreV2, and aclnnFusedInferAttentionScoreV3 APIs | aclnnFusedInferAttentionScoreV4 |
 | aclnnIncreFlashAttention, aclnnIncreFlashAttentionV2, and aclnnIncreFlashAttentionV3 APIs | aclnnIncreFlashAttentionV4 |
@@ -379,7 +379,6 @@ Operators are split into component packages. Each independent component package 
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | ${install_path}/ascend-toolkit/latest/opp/built-in/op_proto/inc/*.h | ${install_path}/cann/opp/built-in/op_graph/inc/\${ops_project}_ops_proto.h |
 | ${install_path}/ascend-toolkit/latest/lib64/libopapi.so | ${install_path}/cann/lib64/libopapi_\${ops_project}.so |
-| aclnnGroupedMatMulAllReduce API | No replacement available |
 | aclnnWeightQuantBatchMatmul API | aclnnWeightQuantBatchMatmulV3 API |
 | aclnnQuantMatmul, aclnnQuantMatmulV2, aclnnQuantMatmulV3, and aclnnQuantMatmulV4 APIs | aclnnQuantMatmulV5 API |
 | aclnnGroupedMatmul, aclnnGroupedMatmulV2, aclnnGroupedMatmulV3, and aclnnGroupedMatmulV4 APIs | aclnnGroupedMatmulV5 API |

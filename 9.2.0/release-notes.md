@@ -842,7 +842,7 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
 
 | 废弃的目录、文件和接口                                       | 替换的目录、文件和接口                           |
 | ------------------------------------------------------------ | ------------------------------------------------ |
-| aclnnGroupedMatMulAllReduce接口                              | aclnnMatmulAllReduce                             |
+| aclnnGroupedMatMulAllReduce接口                              | 无可替换功能                                       |
 | aclnnGroupedMatmul、aclnnGroupedMatmulV2、aclnnGroupedMatmulV3、aclnnGroupedMatmulV4接口 | aclnnGroupedMatmulV5                             |
 | aclnnFusedInferAttentionScore、aclnnFusedInferAttentionScoreV2、aclnnFusedInferAttentionScoreV3接口 | aclnnFusedInferAttentionScoreV4                  |
 | aclnnIncreFlashAttention、aclnnIncreFlashAttentionV2、aclnnIncreFlashAttentionV3接口 | aclnnIncreFlashAttentionV4                       |
@@ -863,7 +863,6 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | ${install_path}/ascend-toolkit/latest/opp/built-in/op_proto/inc/*.h | ${install_path}/cann/opp/built-in/op_graph/inc/\${ops_project}_ops_proto.h |
 | ${install_path}/ascend-toolkit/latest/lib64/libopapi.so      | ${install_path}/cann/lib64/libopapi_\${ops_project}.so |
-| aclnnGroupedMatMulAllReduce接口                              | aclnnMatmulAllReduce                                                 |
 | aclnnWeightQuantBatchMatmul接口                              | aclnnWeightQuantBatchMatmulV3接口                            |
 | aclnnQuantMatmul、aclnnQuantMatmulV2、aclnnQuantMatmulV3和aclnnQuantMatmulV4接口 | aclnnQuantMatmulV5接口                                       |
 | aclnnGroupedMatmul、aclnnGroupedMatmulV2、aclnnGroupedMatmulV3、aclnnGroupedMatmulV4接口 | aclnnGroupedMatmulV5接口                                     |
