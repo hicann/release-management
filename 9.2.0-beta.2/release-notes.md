@@ -408,8 +408,7 @@ CANN 9.2.0-beta.2包含Toolkit包、算子包（ops）、加速库（NNAL）3个
 
 | 废弃的目录、文件和接口                                       | 替换的目录、文件和接口                                       |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| E5、E6、E7、E8 开头的错误码将在 ${install_path}/ascend-toolkit/latest/conf/error_manager/error_code.json 中废弃，如若代码中仍使用这些错误码，会上报失败 |
-| 相应功能错误码使用opbase仓内错误码接口宏替换 ${install_path}/ascend-toolkit/latest/include/op_common/log/log.h |
+| E5、E6、E7、E8 开头的错误码将在 ${install_path}/ascend-toolkit/latest/conf/error_manager/error_code.json 中废弃，如若代码中仍使用这些错误码，会上报失败 | 相应功能错误码使用opbase仓内错误码接口宏替换 ${install_path}/ascend-toolkit/latest/include/op_common/log/log.h |
 
 ## 漏洞修补列表
 
