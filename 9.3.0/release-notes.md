@@ -548,6 +548,7 @@ CANN适配不同昇腾硬件产品，新增OS兼容性支持：
     - CompressorGrad，Compressor算子的反向，计算输入X、权重W_KV/W_Gate与位置编码Ape的梯度（[!13295](https://gitcode.com/cann/ops-transformer/pull/13295)）。
     - SparseFlashMlaSoftmaxL1Norm，计算SparseFlashMla注意力的Softmax L1Norm结果，支持Compressed Attention及Sparse Compressed Attention场景（[!16141](https://gitcode.com/cann/ops-transformer/pull/16141)）。
   - 算子功能增强：
+    - MegaMoE算子在Atlas A3系列产品上支持每个Rank融合最多2个本地共享专家，共享专家无需跨卡分发Token，计算结果直接累加到路由专家输出（[!15991](https://gitcode.com/cann/ops-transformer/pull/15991)）。
     - RecurrentKda面向解码和多Token预测（MTP）场景，在短序列递归前向计算中支持变长输入和MTP状态槽位复用（[!10250](https://gitcode.com/cann/ops-transformer/pull/10250)）。
     - FlashAttentionScore算子支持dk != dv，解决算子在dk和dv不等长时由于未pad出现精度问题（[!11562](https://gitcode.com/cann/ops-transformer/pull/11562)）。
     - MlaPrologV3在W8A8C8量化场景下支持`rope_head_dim=0`、`nope_head_dim=256`的组合（[!14225](https://gitcode.com/cann/ops-transformer/pull/14225)）。
@@ -569,6 +570,7 @@ CANN适配不同昇腾硬件产品，新增OS兼容性支持：
     - SparseFlashMlaGrad算子支持TopkIndex=2051（[!14136](https://gitcode.com/cann/ops-transformer/pull/14136)）。
     - GenericBlockSparseAttentionGrad算子新增QSA语义，支持q_gather_kv和尾轴必选逻辑（[!14124](https://gitcode.com/cann/ops-transformer/pull/14124)）。
   - 性能优化：
+    - 优化Atlas A3系列产品上MegaMoE算子在A8W8、A8W4和BF16模式下的Dispatch、激活后处理和Combine性能（[!15881](https://gitcode.com/cann/ops-transformer/pull/15881)）。
     - FlashAttentionScore算子长序列性能优化（[!14125](https://gitcode.com/cann/ops-transformer/pull/14125)）。
     - FusedInferAttentionScore算子BSND场景性能优化（[!15037](https://gitcode.com/cann/ops-transformer/pull/15037)）（[!15591](https://gitcode.com/cann/ops-transformer/pull/15591)）（[!17034](https://gitcode.com/cann/ops-transformer/pull/17034)）。
     - QuantSparseFlashAttention算子性能优化（[!14771](https://gitcode.com/cann/ops-transformer/pull/14771)）。
