@@ -255,19 +255,19 @@ CANN 9.3.0包含Toolkit包、算子包（ops）、加速库（NNAL）3个组合�
     <tr>
       <td>mindstudio-toolkit</td>
       <td>MindStudio调试调优工具子包</td>
-      <td>26.2.0</td>
+      <td>26.3.0</td>
       <td>arm/x86</td>
     </tr>
     <tr>
       <td>pyACL</td>
       <td>ACL Python接口算子库子包</td>
-      <td>9.3.0</td>
+      <td><a href="https://gitcode.com/cann/runtime/tags/v9.3.0">9.3.0</a></td>
       <td>arm/x86</td>
     </tr>
     <tr>
       <td>test-ops</td>
       <td>压测算子库子包</td>
-      <td>9.3.0</td>
+      <td><a href="https://gitcode.com/cann/ops-test-kit/tags/v9.3.0">9.3.0</a></td>
       <td>arm/x86</td>
     </tr>
     <tr>
@@ -371,7 +371,7 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
 | [cann-hixl 9.3.0](https://ascend.devcloud.huaweicloud.com/cann/run/software/9.3.0/) | [v9.3.0](https://gitcode.com/cann/hixl/tags/v9.3.0)          | CANN 9.3.0<br>CANN 9.2.x<br>CANN 9.1.x<br>CANN 9.0.x<br>CANN 8.5.2 |
 | [cann-ops-ras 9.3.0](https://ascend.devcloud.huaweicloud.com/cann/run/software/9.3.0/) | [v9.3.0](https://gitcode.com/cann/ops-ras/tags/v9.3.0)          | CANN 9.3.0<br>CANN 9.2.x<br>CANN 9.1.x<br>CANN 9.0.x |
 
-子包独立升级的具体操作请参考[子包独立升级](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/920/softwareinst/instg/instg_0030.html)。要求ops子包版本>=ops组合包版本。
+子包独立升级的具体操作请参考[子包独立升级](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/softwareinst/instg/instg_0030.html)。要求ops子包版本>=ops组合包版本。
 <!-- end id1 -->
 <!-- npu="950,A3,910b" id2 -->
 ## 关键特性
@@ -393,7 +393,7 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
 <!-- end id6 -->
 
 <!-- npu="950" id7 -->
-- **大规模集群通信优化：** <term>Ascend 950PR&950DT系列产品</term>支持多root建链，分摊大通信域的初始化压力；新增对称内存接口，支持在Host侧获取Device侧LD/ST对称内存指针；多个通信域可共享 `cclBuffer`，降低HBM占用。设备资源允许且HCOMM版本配套时，`AlltoAllV` 可自动扩充CCU调度资源，减少回退到AI CPU的情况。查看[多root建链](https://gitcode.com/cann/hcomm/blob/9.3.0/docs/zh/api_ref/comm_mgr_c/HcclCommInitRootInfoScalable.md)、[对称内存新接口](https://gitcode.com/cann/hcomm/blob/7d690467511e95809013a70156aee15ef6128143/docs/zh/api_ref/comm_mgr_c/HcclSymWinGetPeerDevicePointer.md)、[跨通信域共享cclBuffer](https://gitcode.com/cann/hcomm/blob/c7b765664bd3fb081bfc33c2da6d2f282a1a74a7/docs/zh/api_ref/comm_mgr_c/data_type_definition/HcclCommConfig.md)和[CCU自动扩容](https://gitcode.com/cann/hccl/blob/9.3.0/docs/zh/user_guide/hccl_env/HCCL_OP_EXPANSION_MODE.md)。
+- **大规模集群通信优化：** <term>Ascend 950PR&950DT系列产品</term>支持多 root 建链，分摊大通信域的初始化压力；新增对称内存接口，支持在 Host 侧获取 Device 侧 LD/ST 对称内存指针；多个通信域可共享 `cclBuffer`，降低 HBM 占用。设备资源允许且 HCOMM 版本配套时，`AlltoAllV` 可自动扩充 CCU 调度资源，减少回退到 AI CPU 的情况。查看[多 root 建链](https://gitcode.com/cann/hcomm/blob/9.3.0/docs/zh/api_ref/comm_mgr_c/HcclCommInitRootInfoScalable.md)、[对称内存新接口](https://gitcode.com/cann/hcomm/blob/7d690467511e95809013a70156aee15ef6128143/docs/zh/api_ref/comm_mgr_c/HcclSymWinGetPeerDevicePointer.md)、[跨通信域共享 cclBuffer](https://gitcode.com/cann/hcomm/blob/c7b765664bd3fb081bfc33c2da6d2f282a1a74a7/docs/zh/api_ref/comm_mgr_c/data_type_definition/HcclCommConfig.md)和[CCU 自动扩容](https://gitcode.com/cann/hccl/blob/9.3.0/docs/zh/user_guide/hccl_env/HCCL_OP_EXPANSION_MODE.md)。
 <!-- end id7 -->
 <!-- end id2 -->
 
