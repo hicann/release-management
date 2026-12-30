@@ -34,7 +34,7 @@ CANN与Ascend HDK版本兼容
   </colgroup>
   <thead>
     <tr>
-      <th rowspan="3">CANN</th>
+      <th rowspan="2">CANN</th>
       <th colspan="7">驱动版本（Ascend HDK）</th>
     </tr>
     <tr>
@@ -599,7 +599,7 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
 - 修复Atlas A2系列产品、Atlas A3系列产品NPU 在输出Tensor shape维度不合法时缺少校验问题([!13774](https://gitcode.com/cann/ops-transformer/pull/13774))。
 <!-- end id35 -->
 <!-- npu="950" id36 -->
-- 修复Ascend 950PR&950DT系列产品在推理场景下使用EPLB+mooncake，导致建链超时的问题([!6139](https://gitcode.com/cann/comm/pull/6139/discuss))。
+- 修复Ascend 950PR&950DT系列产品在推理场景下使用EPLB+mooncake，导致建链超时的问题([!6139](https://gitcode.com/cann/hcomm/pull/6139))。
 - 补充Ascend 950PR&950DT系列产品在1825交换机MTU配置不一致对推理训练功能影响的说明([!1425](https://gitcode.com/cann/hixl/pull/1425))。
 <!-- end id36 -->
 <!-- npu="A3,910b" id37 -->
