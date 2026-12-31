@@ -97,31 +97,31 @@
 - 图模式多流场景nopadding连续内存支持内存复用。
 
 ### 算子编程
-- 迁移高阶API样例[ascendc-api-adv](https://gitee.com/ascend/ascendc-api-adv)到[asc-devkit](https://gitcode.com/cann/asc-devkit)仓，并使用[<<<>>>调用方式](https://gitcode.com/cann/asc-devkit/tree/master/examples/03_libraries)。
+- 迁移高阶API样例[ascendc-api-adv](https://gitee.com/ascend/ascendc-api-adv)到[asc-devkit](https://gitcode.com/cann/asc-devkit)仓，并使用[<<<>>>调用方式](https://gitcode.com/cann/asc-devkit/tree/v9.0.0-beta.1/examples/03_libraries)。
 - 联合毕昇编译器，优化融合编译性能。
 
 ### 运行时
   - 提供包版本号查询接口，根据包名查询返回数值版本号和字符串版本号，接口如下： 	 
-    - [aclError aclsysGetVersionStr(char *pkgName, char * versionStr)](https://gitcode.com/cann/runtime/blob/master/docs/api_docs/aclsysGetVersionStr.md)	 
-    - [aclError aclsysGetVersionNum(char *pkgName，int32_t * versionNum)](https://gitcode.com/cann/runtime/blob/master/docs/api_docs/aclsysGetVersionNum.md)	 
+    - [aclError aclsysGetVersionStr(char *pkgName, char * versionStr)](https://gitcode.com/cann/runtime/blob/master/docs/zh/api_ref/24_other_APIs.md)	 
+    - [aclError aclsysGetVersionNum(char *pkgName，int32_t * versionNum)](https://gitcode.com/cann/runtime/blob/master/docs/zh/api_ref/24_other_APIs.md)	 
 
   - 支持查询指定流（Stream）的优先级，接口如下：	 
-    - [aclError aclrtStreamGetPriority(aclrtStream stream, uint32_t *priority)](https://gitcode.com/cann/runtime/blob/master/docs/api_docs/aclrtStreamGetPriority.md) 
+    - [aclError aclrtStreamGetPriority(aclrtStream stream, uint32_t *priority)](https://gitcode.com/cann/runtime/blob/master/docs/zh/api_ref/06_stream_management.md) 
 
   - 支持查询创建Stream时设置的flag标志，接口如下： 
-    - [aclError aclrtStreamGetFlags(aclrtStream stream, uint32_t *flags)](https://gitcode.com/cann/runtime/blob/master/docs/api_docs/aclrtStreamGetFlags.md)   
+    - [aclError aclrtStreamGetFlags(aclrtStream stream, uint32_t *flags)](https://gitcode.com/cann/runtime/blob/master/docs/zh/api_ref/06_stream_management.md)   
 
   - 支持获取Device的唯一标识UUID（Universally Unique Identifier），接口如下： 
-    - [aclError aclrtDeviceGetUuid (int32_t deviceId, aclrtUuid *uuid)](https://gitcode.com/cann/runtime/blob/master/docs/api_docs/aclrtDeviceGetUuid.md) 
+    - [aclError aclrtDeviceGetUuid (int32_t deviceId, aclrtUuid *uuid)](https://gitcode.com/cann/runtime/blob/master/docs/zh/api_ref/04_device_management.md) 
  
   - 支持获取待查询地址所属内存块的起始地址以及内存块大小，接口如下： 
-    - [aclError aclrtMemGetAddressRange(void *ptr, void **pbase, size_t *psize)](https://gitcode.com/cann/runtime/blob/master/docs/api_docs/aclrtMemGetAddressRange.md) 
+    - [aclError aclrtMemGetAddressRange(void *ptr, void **pbase, size_t *psize)](https://gitcode.com/cann/runtime/blob/master/docs/zh/api_ref/11-04_virtual_memory_management.md) 
  
   - 支持设置和查询强一致性计算的参数，相关接口如下：
-    - [aclError aclrtSetSysParamOpt(aclSysParamOpt opt, int64_t value)](https://gitcode.com/cann/runtime/blob/master/docs/api_docs/aclrtSetSysParamOpt.md) 
-    - [aclError aclrtGetSysParamOpt(aclSysParamOpt opt, int64_t *value)](https://gitcode.com/cann/runtime/blob/master/docs/api_docs/aclrtGetSysParamOpt.md) 
-    - [aclError aclrtCtxSetSysParamOpt(aclSysParamOpt opt, int64_t value)](https://gitcode.com/cann/runtime/blob/master/docs/api_docs/aclrtCtxSetSysParamOpt.md) 
-    - [aclError aclrtCtxGetSysParamOpt(aclSysParamOpt opt, int64_t *value)](https://gitcode.com/cann/runtime/blob/master/docs/api_docs/aclrtCtxGetSysParamOpt.md)
+    - [aclError aclrtSetSysParamOpt(aclSysParamOpt opt, int64_t value)](https://gitcode.com/cann/runtime/blob/master/docs/zh/api_ref/03_runtime_configuration.md) 
+    - [aclError aclrtGetSysParamOpt(aclSysParamOpt opt, int64_t *value)](https://gitcode.com/cann/runtime/blob/master/docs/zh/api_ref/03_runtime_configuration.md) 
+    - [aclError aclrtCtxSetSysParamOpt(aclSysParamOpt opt, int64_t value)](https://gitcode.com/cann/runtime/blob/master/docs/zh/api_ref/05_context_management.md) 
+    - [aclError aclrtCtxGetSysParamOpt(aclSysParamOpt opt, int64_t *value)](https://gitcode.com/cann/runtime/blob/master/docs/zh/api_ref/05_context_management.md)
 
 ### 开发与维测工具
 
