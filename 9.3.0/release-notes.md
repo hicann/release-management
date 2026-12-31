@@ -393,7 +393,7 @@ CANN ops包已与Toolkit解耦，支持独立升级，用户可根据使用需�
 <!-- end id6 -->
 
 <!-- npu="950" id7 -->
-- **大规模集群通信优化：** <term>Ascend 950PR&950DT系列产品</term>支持多 root 建链，分摊大通信域的初始化压力；新增对称内存接口，支持在 Host 侧获取 Device 侧 LD/ST 对称内存指针；多个通信域可共享 `cclBuffer`，降低 HBM 占用。设备资源允许且 HCOMM 版本配套时，`AlltoAllV` 可自动扩充 CCU 调度资源，减少回退到 AI CPU 的情况。查看[多 root 建链](https://gitcode.com/cann/hcomm/blob/9.3.0/docs/zh/api_ref/comm_mgr_c/HcclCommInitRootInfoScalable.md)、[对称内存新接口](https://gitcode.com/cann/hcomm/blob/7d690467511e95809013a70156aee15ef6128143/docs/zh/api_ref/comm_mgr_c/HcclSymWinGetPeerDevicePointer.md)、[跨通信域共享 cclBuffer](https://gitcode.com/cann/hcomm/blob/c7b765664bd3fb081bfc33c2da6d2f282a1a74a7/docs/zh/api_ref/comm_mgr_c/data_type_definition/HcclCommConfig.md)和[CCU 自动扩容](https://gitcode.com/cann/hccl/blob/9.3.0/docs/zh/user_guide/hccl_env/HCCL_OP_EXPANSION_MODE.md)。
+- **大规模集群通信优化：** <term>Ascend 950PR&950DT系列产品</term>支持多root建链，分摊大通信域的初始化压力；新增对称内存接口，支持在Host侧获取Device侧LD/ST对称内存指针；多个通信域可共享 `cclBuffer`，降低HBM占用。设备资源允许且HCOMM版本配套时，`AlltoAllV` 可自动扩充CCU调度资源，减少回退到AI CPU的情况。查看[多root建链](https://gitcode.com/cann/hcomm/blob/9.3.0/docs/zh/api_ref/comm_mgr_c/HcclCommInitRootInfoScalable.md)、[对称内存新接口](https://gitcode.com/cann/hcomm/blob/7d690467511e95809013a70156aee15ef6128143/docs/zh/api_ref/comm_mgr_c/HcclSymWinGetPeerDevicePointer.md)、[跨通信域共享cclBuffer](https://gitcode.com/cann/hcomm/blob/c7b765664bd3fb081bfc33c2da6d2f282a1a74a7/docs/zh/api_ref/comm_mgr_c/data_type_definition/HcclCommConfig.md)和[CCU自动扩容](https://gitcode.com/cann/hccl/blob/9.3.0/docs/zh/user_guide/hccl_env/HCCL_OP_EXPANSION_MODE.md)。
 <!-- end id7 -->
 <!-- end id2 -->
 
@@ -776,7 +776,7 @@ CANN适配不同昇腾硬件产品，新增OS兼容性支持：
 
 - 不兼容变更
 
-  自CANN 9.2.0起，在 Ascend 950PR 和 Ascend 950DT系列产品的 SIMD 及 SIMD 与 SIMT 混合编程场景中，Device 侧 `constexpr` 函数调用的子函数必须标记为 `constexpr` 或 `__callee__`，否则编译器将产生告警，后续版本将升级为编译报错。相关代码写法请参考《[constexpr 函数的调用约束](https://gitcode.com/cann/asc-devkit/blob/9.3.0/docs/zh/guide/technical_appendix/cpp_standard_support/cpp_language_restrictions/general_restrictions.md#constexpr%E5%87%BD%E6%95%B0%E7%9A%84%E8%B0%83%E7%94%A8%E7%BA%A6%E6%9D%9F)》。
+  自CANN 9.2.0起，在<term>Ascend 950PR&950DT系列产品</term>的SIMD及SIMD与SIMT混合编程场景中，Device侧 `constexpr` 函数调用的子函数必须标记为 `constexpr` 或 `__callee__`，否则编译器将产生告警，后续版本将升级为编译报错。相关代码写法请参考《[constexpr函数的调用约束](https://gitcode.com/cann/asc-devkit/blob/9.3.0/docs/zh/guide/technical_appendix/cpp_standard_support/cpp_language_restrictions/general_restrictions.md#constexpr%E5%87%BD%E6%95%B0%E7%9A%84%E8%B0%83%E7%94%A8%E7%BA%A6%E6%9D%9F)》。
 
 ### 运行时
 
@@ -1041,25 +1041,25 @@ CANN适配不同昇腾硬件产品，新增OS兼容性支持：
     <tr>
       <td style="font-size:14px">6</td>
       <td style="font-size:14px">新增/优化PTO虚拟指令集章节</td>
-      <td style="font-size:14px"><ul><li style="font-size:14px">重构中英文文档目录结构，统一文档命名。</li><li style="font-size:14px">为大部分 ISA 指令文档及 IR 文档补充产品支持情况，优化 TQUANT、TLOAD、TPUSH/TPOP、TCVT、TREM/TREMS、异步通信等重点指令说明，补充约束、示例及新特性行为。</li><li style="font-size:14px">优化 CPU 模拟器、Tile/ConvTile、快速开始等开发文档，补充架构、内存、ConvTile 及构建排障等说明。</li></ul></td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">重构中英文文档目录结构，统一文档命名。</li><li style="font-size:14px">为大部分ISA指令文档及IR文档补充产品支持情况，优化TQUANT、TLOAD、TPUSH/TPOP、TCVT、TREM/TREMS、异步通信等重点指令说明，补充约束、示例及新特性行为。</li><li style="font-size:14px">优化CPU模拟器、Tile/ConvTile、快速开始等开发文档，补充架构、内存、ConvTile及构建排障等说明。</li></ul></td>
       <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/compiler/ptoisa/docs/programming_model/machine_model.md">PTO虚拟指令集</a></td>
     </tr>
     <tr>
       <td style="font-size:14px">7</td>
       <td style="font-size:14px">优化PTOAS章节</td>
-      <td style="font-size:14px"><ul><li style="font-size:14px">新增编译选项说明：支持后端参数透传（-mllvm、-Xbisheng、--bisheng-arg），补充 VMI 快速数学和布局搜索预算选项。</li><li style="font-size:14px">优化自动同步说明，补充运行时地址分配、多槽轮转循环及行访问循环等自动同步规则。</li></ul></td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">新增编译选项说明：支持后端参数透传（-mllvm、-Xbisheng、--bisheng-arg），补充VMI快速数学和布局搜索预算选项。</li><li style="font-size:14px">优化自动同步说明，补充运行时地址分配、多槽轮转循环及行访问循环等自动同步规则。</li></ul></td>
       <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/compiler/ptoas/overview/what_is_ptoas.md">PTOAS</a></td>
     </tr>
     <tr>
       <td style="font-size:14px">8</td>
       <td style="font-size:14px">优化AscendNPU IR章节</td>
-      <td style="font-size:14px"><ul><li style="font-size:14px">重构多缓冲配置说明：新增 --multibuffer-mode 按内存层次配置多缓冲数量的说明，并补充旧多缓冲限制选项的废弃及迁移方式。</li><li style="font-size:14px">新增自定义算子自动展平、Sub-Block 切分及相关属性说明。</li><li style="font-size:14px">新增 PipelineV2 说明，更新 CV 流水线模式及选项。</li><li style="font-size:14px">重构 PlanMemory 多级内存分配策略说明，补充各层级复用规则与示例。</li></ul></td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">重构多缓冲配置说明：新增 --multibuffer-mode按内存层次配置多缓冲数量的说明，并补充旧多缓冲限制选项的废弃及迁移方式。</li><li style="font-size:14px">新增自定义算子自动展平、Sub-Block切分及相关属性说明。</li><li style="font-size:14px">新增PipelineV2说明，更新CV流水线模式及选项。</li><li style="font-size:14px">重构PlanMemory多级内存分配策略说明，补充各层级复用规则与示例。</li></ul></td>
       <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/compiler/AscendNPUIR/docs/source/zh_cn/introduction/introduction.md">AscendNPU IR</a></td>
     </tr>
     <tr>
       <td style="font-size:14px">9</td>
       <td style="font-size:14px">新增/优化毕昇编译器章节</td>
-      <td style="font-size:14px"><ul><li style="font-size:14px">新增“接口简介”章节，介绍编译器对外提供的编译接口及使用约束。</li><li style="font-size:14px">优化“编译选项”章节，调整章节位置并按工具链职能重新分类组织，修正并统一选项说明。</li><li style="font-size:14px">优化“异构编译指南”章节，聚焦 AI Core/AI CPU 异构编译步骤并补充关键使用须知。</li></ul></td>
+      <td style="font-size:14px"><ul><li style="font-size:14px">新增“接口简介”章节，介绍编译器对外提供的编译接口及使用约束。</li><li style="font-size:14px">优化“编译选项”章节，调整章节位置并按工具链职能重新分类组织，修正并统一选项说明。</li><li style="font-size:14px">优化“异构编译指南”章节，聚焦AI Core/AI CPU异构编译步骤并补充关键使用须知。</li></ul></td>
       <td style="white-space: nowrap; font-size:14px"><a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/930/compiler/BishengCompiler/atlas_bisheng_10_0002.html">毕昇编译器</a></td>
     </tr>
     <tr>
