@@ -1,13 +1,13 @@
 # Release plan（开发中）
 |Stange name|Begin time|End time|
 |:----------|:---------|:-------|
-|Collect feature|2026/06/01|2026/06/30|
-|Develop|2026/07/01|2026/09/24|
-|Build|2026/09/25|2026/09/25|
-|Test round 1|2026/09/26|2026/10/07|
-|Test round 2|2026/10/08|2026/10/12|
-|QA report|2026/10/13|2026/10/13|
-|Release|2026/10/15|2026/10/15|
+|Collect feature|2026/10/01|2026/10/22|
+|Develop|2026/10/22|2026/11/30|
+|Build|2026/12/01|2026/12/01|
+|Test round 1|2026/12/02|2026/12/09|
+|Test round 2|2026/12/10|2026/12/28|
+|QA report|2026/12/29|2026/12/29|
+|Release|2026/12/30|2026/12/30|
 
 # Feture list
 ## 状态说明：discussion(方案讨论，需求未接受)，developing(开发中)，Testing(测试中)，Accepted(已验收)
